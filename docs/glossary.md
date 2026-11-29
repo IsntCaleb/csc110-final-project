@@ -29,3 +29,6 @@ _Avoid_: challenge, riddle, lock.
 
 **Reward**: What a puzzle gives the first time it's solved (the Receipt, access to the Color Panel, the Back Door Key).
 _Avoid_: prize, loot.
+
+**Progress summary**: The four counts shown during and at the end of the game: rooms visited (x/5), items found (x/5), clues discovered (x/4), puzzles solved (x/3). "Found" means obtained at least once, even if the item was later used up.
+_Avoid_: score, stats.

@@ -42,3 +42,23 @@ Newest at the bottom. Template:
 ## D8: How puzzle answers are checked
 **Decided:** Answers are trimmed and compared ignoring upper/lower case. A blank answer is rejected with "Type an answer first."
 **Why:** "yellow", " Yellow " and "YELLOW" should all count. Being picky about typing isn't part of the puzzle.
+
+## D9: The save file stores only what changes
+**Decided:** New Game builds the world (rooms, exits, descriptions, puzzles) from code. The save file stores only what changes: current room, visited rooms, found items, inventory, clues, solved puzzles, and whether the Office is unlocked. Loading builds a fresh world and applies those lines. Room contents aren't saved: an item that was found is no longer lying in its room.
+**Why:** It's a much smaller file and less can go wrong, and save/load is my biggest worry. Room descriptions can't get out of sync with the code.
+**Other options:** Writing out every room, exit, and description in full.
+
+## D10: No Player class; Game holds the player's state
+**Decided:** The current room, inventory, clues, visited rooms, and found items are fields of `Game`. `Game` also keeps a `foundItemNames` list so "items found x/5" stays correct after the Beans and Coffee are used up.
+**Why:** One manager class owns all the `ArrayList`s, which keeps the rules in one place and means one fewer class to explain.
+**Other options:** A separate `Player` class, or working out found items from what's missing in the rooms.
+
+## D11: Game methods return the feedback message
+**Decided:** Every action method in `Game` (`move`, `takeItem`, `useItem`, `answerPuzzle`) returns a `String` message, and the window just shows it.
+**Why:** The feedback wording is part of the rules, so it belongs in the model where tests can check it. The window stays simple.
+**Other options:** Returning `true`/`false` and having the window write the messages.
+
+## D12: Simplified design (fewer classes)
+**Decided:** No `Exit` class: each `Room` keeps a list of neighboring room names, and `Game` has one `officeUnlocked` boolean. `Puzzle` only checks if a guess is correct; `Game.answerPuzzle` handles blank and already-solved answers. No separate start or end windows: New Game / Continue and "You escaped!" are pop-up dialogs.
+**Why:** The first draft had 10 classes and felt like too much to explain. Only one door ever locks, so a class for doors was overkill. Now it's 7 classes: `Room`, `Item`, `Puzzle`, `Game`, `SaveFile`, `Main`, `GameWindow`.
+**Other options:** The first draft (`Exit` objects pointing to rooms, puzzle result codes, `StartWindow` and `EndWindow`).
