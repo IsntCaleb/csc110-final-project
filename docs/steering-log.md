@@ -20,3 +20,20 @@ You'll use these in your write-up and slides. Template:
   - Reviewed Claude's draft of the proposal and changed some minor wording.
 - **What I learned:** Escape Room means tracking a lot of "state" (which room I'm in, what I'm holding, which puzzles are solved), and all of it has to be saved and reloaded. A countdown timer also has to save the time left.
 - **Next:** `/project-plan`
+
+## 2026-11-29 — Project plan
+- **Goal:** Write `docs/02-project-plan.md` (due Mon Nov 30) covering every official requirement.
+- **What I asked for:** A plan built from my proposal, with Claude grilling me on the open rules.
+- **How I steered / corrected Claude:**
+  - Rejected Claude's suggested map and designed my own: start in the Storage Room, rooms in a line,
+    only the Manager's Office locked, opened by a Keycard found on the Café Floor.
+  - Rejected Claude's puzzle chain and wrote my own: beans → espresso → drink coffee to reveal code 1928
+    → register gives a receipt with a heart by "egg" → safe code 577 (alphabet positions) → "I hate RGB"
+    board → pick the one non-RGB color (Yellow) → Back Door Key.
+  - Asked Claude to check that the map made logical sense and that my design didn't miss any requirements.
+  - Accepted Claude's recommendations: Back Door inside the Office, an "A=1" hint plus a README walkthrough,
+    no penalty for a wrong color, one save slot, inventory search as a Must and the puzzle filter as a Should.
+  - Asked Claude to explain what the puzzle filter does before saving.
+- **What I learned:** The espresso machine counts as an item use, not a puzzle, because nothing is typed in.
+  Every requirement needs a feature and a test I can point to. A puzzle filter is just a loop that keeps matching items.
+- **Next:** `/class-design`, then `/ui-prototype` (both due Mon Nov 30).
