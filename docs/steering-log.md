@@ -56,3 +56,22 @@ You'll use these in your write-up and slides. Template:
   a message. Room/Item/Puzzle are just data. The window only displays and forwards clicks. Rules that
   involve several objects belong in the class that can see all of them.
 - **Next:** `/ui-prototype` (due Mon Nov 30).
+
+## 2026-11-29 — UI prototype
+- **Goal:** Build and click through `docs/prototype/index.html`, fill in `docs/04-ui-prototype.md` (due Mon Nov 30).
+- **What I asked for:** A clickable HTML draft of the game window from my plan and class design.
+- **How I steered / corrected Claude:**
+  - Agreed to Claude's screen list (start pop-up, one game window, escape pop-up) and chose the message
+    area for all errors and successes, not pop-ups.
+  - Caught that Continue with no save said "Saved game loaded"; asked for "no save found, new game created".
+    The message is now "No saved game found. Started a new game." (D13)
+  - Asked for spoilers to be hidden, like the Color Panel in the puzzle list. The list now shows only
+    discovered puzzles (D13).
+  - Caught a bug: messages only appeared when changing rooms. Take/Use didn't refresh the screen, so items
+    could be taken more than once and I couldn't tell what was happening.
+  - Noticed Claude read the "heart by egg" clue differently than I meant, and kept it because it was funny.
+  - Wrote my own "What I found clicking through" and took the screenshots.
+- **What I learned:** Every button has to refresh the whole screen after its action, or the player sees old
+  data. My Swing `GameWindow` needs the same refresh. Hidden puzzles can be worked out from visited rooms and
+  solved puzzles, so the save file doesn't change.
+- **Next:** `/build-feature`: F1 model (rooms, exits, items, puzzles) + move/locked tests (Mon Nov 30).

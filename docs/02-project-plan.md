@@ -53,7 +53,7 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 - **Clues:** "1928" (drink Coffee), "heart by egg" (get Receipt), "I hate RGB" and "A=1" (enter the Office). Each clue is added only once.
 - **Escape:** using the Back Door Key in the Office wins **only if all 3 puzzles are solved**. Otherwise: "The door won't budge yet."
 - **Progress summary:** rooms visited (x/5), items found (x/5), clues discovered (x/4), puzzles solved (x/3).
-- **Save:** one slot, `data/save.txt`, Save button in game, New Game / Continue on start (D1). Continue with no save file shows "No saved game found."
+- **Save:** one slot, `data/save.txt`, Save button in game, New Game / Continue on start (D1). Continue with no save file shows "No saved game found. Started a new game."
 
 ## Features by priority
 ### Must (needed for requirements)
@@ -70,7 +70,7 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 - [ ] F11 Escape ending + end screen with summary
 - [ ] F12 Save / Continue / New Game + shipped mid-game `data/save.txt` + README walkthrough
 ### Should (makes it good)
-- [ ] F13 Puzzle filter: show all / solved / unsolved
+- [ ] F13 Puzzle filter: show all / solved / unsolved (only puzzles discovered so far, D13)
 - [ ] F14 Action log: the last few messages stay visible, not just the newest
 ### Could (stretch)
 - [ ] F15 Countdown timer: escape before time runs out (time left is saved too)
@@ -120,7 +120,7 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 | 15 | Search for "pizza" | "No items match." | ☐ |
 | 16 | Check the progress summary mid-game | Counts match what I actually found (e.g. 3/5 rooms, 2/3 puzzles) | ☐ |
 | 17 | Save, close the app, reopen, Continue | Same room, inventory, clues, solved puzzles, Office still unlocked, Beans not back in the Storage Room | ☐ |
-| 18 | Continue with no save file | "No saved game found." | ☐ |
+| 18 | Continue with no save file | "No saved game found. Started a new game." | ☐ |
 | 19 | Use the Back Door Key with all 3 solved | End screen: "You escaped!" + full summary (5/5, 3/3…) | ☐ |
 | 20 | Fresh download → Continue (instructor) | Starts mid-game from the shipped `data/save.txt`; can finish using the README walkthrough | ☐ |
 

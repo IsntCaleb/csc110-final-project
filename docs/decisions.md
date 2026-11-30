@@ -62,3 +62,8 @@ Newest at the bottom. Template:
 **Decided:** No `Exit` class: each `Room` keeps a list of neighboring room names, and `Game` has one `officeUnlocked` boolean. `Puzzle` only checks if a guess is correct; `Game.answerPuzzle` handles blank and already-solved answers. No separate start or end windows: New Game / Continue and "You escaped!" are pop-up dialogs.
 **Why:** The first draft had 10 classes and felt like too much to explain. Only one door ever locks, so a class for doors was overkill. Now it's 7 classes: `Room`, `Item`, `Puzzle`, `Game`, `SaveFile`, `Main`, `GameWindow`.
 **Other options:** The first draft (`Exit` objects pointing to rooms, puzzle result codes, `StartWindow` and `EndWindow`).
+
+## D13: No spoilers in the puzzle list; clearer "no save" message
+**Decided:** The puzzle list only shows puzzles the player has discovered: the Cash Register after visiting the Front Counter, the Safe after entering the Office, the Color Panel after solving the Safe. `Game.getPuzzles` works this out from visited rooms and solved puzzles, so nothing new is saved. Continue with no save file now says "No saved game found. Started a new game."
+**Why:** Found while clicking through the prototype: the list showed the Color Panel from the start, which spoils the puzzle chain. "No saved game found." alone didn't tell the player what happened next.
+**Other options:** Hide only the Color Panel; show undiscovered puzzles as "???".

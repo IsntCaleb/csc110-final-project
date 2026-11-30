@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abandoned Grounds — Prototype</title>
+<!-- Throwaway HTML prototype. The real app is Java Swing (GameWindow). Names match docs/03-class-design.md. -->
+<style>
+  body { margin: 0; background: #5a6470; font: 14px "Segoe UI", Tahoma, sans-serif; color: #222; }
+  .window { width: 1040px; margin: 24px auto; background: #ececec; border: 1px solid #333; box-shadow: 0 6px 24px #0006; }
+  .titlebar { background: #2b3a4a; color: #fff; padding: 6px 10px; display: flex; justify-content: space-between; }
+  .titlebar span:last-child { letter-spacing: 6px; }
+  .content { padding: 10px; display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 10px; }
+  .room { grid-column: 1 / 4; }
+  .bottom { grid-column: 1 / 4; display: flex; gap: 10px; align-items: stretch; }
+  fieldset { border: 1px solid #999; background: #f7f7f7; margin: 0; padding: 8px; }
+  legend { font-weight: bold; padding: 0 4px; }
+  h2 { margin: 0 0 4px; font-size: 20px; }
+  p { margin: 4px 0; }
+  button { font: inherit; padding: 4px 12px; margin: 2px; border: 1px solid #777; background: #e1e1e1; border-radius: 3px; cursor: pointer; }
+  button:hover { background: #d0d8e8; }
+  button.locked { color: #8a1c1c; }
+  select { width: 100%; font: inherit; box-sizing: border-box; }
+  input[type=text] { font: inherit; padding: 3px; width: 100%; box-sizing: border-box; }
+  .small { font-size: 12px; color: #555; min-height: 16px; }
+  .row { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
+  .colors button { width: 80px; color: #fff; font-weight: bold; text-shadow: 0 1px 1px #000; }
+  ul { margin: 0; padding-left: 18px; }
+  #messages { flex: 1; list-style: none; padding: 0; min-height: 96px; }
+  #messages li { padding: 2px 4px; border-bottom: 1px dotted #ccc; }
+  #messages li:first-child { font-weight: bold; }
+  #messages li.error { color: #b00020; }
+  .overlay { position: fixed; inset: 0; background: #000a; display: flex; align-items: center; justify-content: center; }
+  .dialog { background: #ececec; border: 1px solid #333; width: 380px; }
+  .dialog .body { padding: 16px; text-align: center; }
+  .hidden { display: none; }
+  .solved { color: #1b6e2a; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div class="window">
+  <div class="titlebar"><span>Abandoned Grounds</span><span>_ □ ✕</span></div>
+  <div class="content">
+    <fieldset class="room">
+      <legend>Current room</legend>
+      <h2 id="roomName"></h2>
+      <p id="roomDesc"></p>
+      <div class="row"><b>Exits:</b> <span id="exits"></span></div>
+    </fieldset>
+
+    <div>
+      <fieldset>
+        <legend>Items here</legend>
+        <select id="roomItems" size="3"></select>
+        <button onclick="act(takeItem)">Take</button>
+      </fieldset>
+      <fieldset style="margin-top:10px">
+        <legend>Inventory</legend>
+        <div class="row"><input type="text" id="search" placeholder="Search by name…" oninput="render()"></div>
+        <select id="inventory" size="5" onchange="showItemDesc()"></select>
+        <div class="small" id="itemDesc"></div>
+        <button onclick="act(useItem)">Use</button>
+      </fieldset>
+    </div>
+
+    <div>
+      <fieldset>
+        <legend>Puzzle here</legend>
+        <div id="puzzleArea"></div>
+      </fieldset>
+      <fieldset style="margin-top:10px">
+        <legend>Puzzles</legend>
+        <div class="row">Show:
+          <select id="puzzleFilter" onchange="render()" style="width:auto">
+            <option>All</option><option>Solved</option><option>Unsolved</option>
+          </select>
+        </div>
+        <ul id="puzzleList"></ul>
+      </fieldset>
+    </div>
+
+    <div>
+      <fieldset>
+        <legend>Clues discovered</legend>
+        <ul id="clues"></ul>
+      </fieldset>
+      <fieldset style="margin-top:10px">
+        <legend>Progress</legend>
+        <p id="summary"></p>
+      </fieldset>
+    </div>
+
+    <div class="bottom">
+      <fieldset style="flex:1">
+        <legend>Messages (newest first)</legend>
+        <ul id="messages"></ul>
+      </fieldset>
+      <fieldset style="display:flex; flex-direction:column; justify-content:center">
+        <button onclick="save()">Save</button>
+      </fieldset>
+    </div>
+  </div>
+</div>
+
+<!-- Start pop-up (Main) -->
+<div class="overlay" id="startDialog">
+  <div class="dialog">
+    <div class="titlebar"><span>Abandoned Grounds</span><span>✕</span></div>
+    <div class="body">
+      <h2>Abandoned Grounds</h2>
+      <p>You wake up in a coffee shop that closed years ago…</p>
+      <p><button onclick="startNew()">New Game</button> <button onclick="startContinue()">Continue</button></p>
+      <p class="small" style="border:1px dashed #999; padding:6px">Prototype only (not in the real app):<br>
+        <label><input type="checkbox" id="hasSave" checked> A save file exists</label><br>Untick to test Continue with no save file.</p>
+    </div>
+  </div>
+</div>
+
+<!-- End screen -->
+<div class="overlay hidden" id="endDialog">
+  <div class="dialog">
+    <div class="titlebar"><span>You escaped!</span><span>✕</span></div>
+    <div class="body">
+      <h2>You escaped!</h2>
+      <p>The back door creaks open and you step into the sunlight.</p>
+      <p id="endSummary"></p>
+      <button onclick="showStart()">Play again</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---- World (Game.setupWorld) ----
+const CAFE = "Café Floor", COUNTER = "Front Counter", KITCHEN = "Kitchen", STORAGE = "Storage Room", OFFICE = "Manager's Office";
+const BEANS = "Coffee Beans", COFFEE = "Cup of Coffee", KEYCARD = "Manager's Keycard", RECEIPT = "Receipt", BACK_KEY = "Back Door Key";
+const REGISTER = "Cash Register", SAFE = "Safe", PANEL = "Color Panel";
+
+const ROOMS = {
+  [CAFE]:    { desc: "Overturned chairs and faded menus. Something shiny lies under a table.", exits: [COUNTER] },
+  [COUNTER]: { desc: "The ordering counter. A cash register with a number keypad blinks LOCKED.", exits: [CAFE, KITCHEN] },
+  [KITCHEN]: { desc: "A greasy kitchen. An old espresso machine still hums on the counter.", exits: [COUNTER, STORAGE] },
+  [STORAGE]: { desc: "You wake up on cold concrete between shelves of dusty boxes. The office door has a card reader.", exits: [KITCHEN, OFFICE] },
+  [OFFICE]:  { desc: "A cramped office. A whiteboard reads \"I hate RGB\". A safe under the desk has a sticker: \"A=1\". The Back Door is here.", exits: [STORAGE] }
+};
+const ITEM_DESC = {
+  [BEANS]: "A sack of dark roast beans. Smells like they'd still brew.",
+  [COFFEE]: "A hot cup of espresso. Something is written on the bottom of the cup.",
+  [KEYCARD]: "A plastic card labeled MANAGER.",
+  [RECEIPT]: "An old receipt. Someone drew a heart, signed \"egg\".",
+  [BACK_KEY]: "A heavy brass key marked BACK DOOR."
+};
+const PUZZLES = [
+  { name: REGISTER, room: COUNTER, question: "The register asks for a 4-digit code.", answer: "1928" },
+  { name: SAFE, room: OFFICE, question: "The safe has a 3-digit dial.", answer: "577" },
+  { name: PANEL, room: OFFICE, question: "Four buttons light up. Which color opens the door?", answer: "Yellow" }
+];
+
+let g, msgs;
+
+function newGame() {
+  g = { room: STORAGE, roomItems: { [STORAGE]: [BEANS], [CAFE]: [KEYCARD] }, inv: [], clues: [],
+        visited: [STORAGE], found: [], solved: [], unlocked: false, escaped: false };
+  msgs = [];
+}
+
+// ---- Rules (Game methods) ----
+function say(text, isError) { msgs.unshift({ text, isError }); msgs = msgs.slice(0, 5); }
+function addClue(c) { if (!g.clues.includes(c)) g.clues.push(c); }
+function addToInventory(name) { g.inv.push(name); if (!g.found.includes(name)) g.found.push(name); }
+function removeFromInventory(name) { g.inv = g.inv.filter(i => i !== name); }
+
+function move(roomName) {
+  if (!ROOMS[g.room].exits.includes(roomName)) return say("You can't go that way.", true);
+  if (roomName === OFFICE && !g.unlocked) return say("The office door is locked. It needs a keycard.", true);
+  g.room = roomName;
+  if (!g.visited.includes(roomName)) g.visited.push(roomName);
+  if (roomName === OFFICE) { addClue("I hate RGB"); addClue("A=1"); }
+  say("You walk into the " + roomName + ".");
+}
+
+function takeItem() {
+  const name = document.getElementById("roomItems").value;
+  if (!name) return say("Select an item to take first.", true);
+  g.roomItems[g.room] = g.roomItems[g.room].filter(i => i !== name);
+  addToInventory(name);
+  say("You took the " + name + ".");
+}
+
+function useItem() {
+  const name = document.getElementById("inventory").value;
+  if (!name) return say("Select an item to use first.", true);
+  if (name === BEANS && g.room === KITCHEN) {
+    removeFromInventory(BEANS); addToInventory(COFFEE);
+    say("The espresso machine grinds the beans. You got a Cup of Coffee.");
+  } else if (name === COFFEE) {
+    removeFromInventory(COFFEE); addClue("1928");
+    say("You drink the coffee. Written on the bottom of the cup: 1928.");
+  } else if (name === KEYCARD && g.room === STORAGE) {
+    if (g.unlocked) return say("The office door is already unlocked.", true);
+    g.unlocked = true; say("The card reader beeps green. The office door is unlocked.");
+  } else if (name === BACK_KEY && g.room === OFFICE) {
+    tryEscape();
+  } else {
+    say("Nothing happens.", true);
+  }
+}
+
+function tryEscape() {
+  if (g.solved.length < 3) return say("The door won't budge yet.", true);
+  g.escaped = true;
+  say("You escaped!");
+}
+
+function visiblePuzzleHere() {
+  if (g.room === OFFICE) return PUZZLES.find(p => p.name === (g.solved.includes(SAFE) ? PANEL : SAFE));
+  return PUZZLES.find(p => p.room === g.room) || null;
+}
+
+// A puzzle shows in the list only once discovered (no spoilers).
+function isDiscovered(p) {
+  if (p.name === PANEL) return g.solved.includes(SAFE);
+  return g.visited.includes(p.room);
+}
+
+function answerPuzzle(name, answer) {
+  const p = PUZZLES.find(x => x.name === name);
+  if (g.solved.includes(name)) return say("Already solved.", true);
+  if (answer.trim() === "") return say("Type an answer first.", true);
+  if (answer.trim().toLowerCase() !== p.answer.toLowerCase()) {
+    return say(name === PANEL ? "Wrong. The panel buzzes." : "That's not right.", true);
+  }
+  g.solved.push(name);
+  giveReward(name);
+}
+
+function giveReward(name) {
+  if (name === REGISTER) { addToInventory(RECEIPT); addClue("heart by egg"); say("The drawer pops open. You found a Receipt."); }
+  if (name === SAFE) say("The safe clicks open. A Color Panel lights up on the wall.");
+  if (name === PANEL) { addToInventory(BACK_KEY); say("The panel glows and drops a Back Door Key."); }
+}
+
+function progressSummary() {
+  return "Rooms visited " + g.visited.length + "/5, Items found " + g.found.length + "/5, Clues " +
+         g.clues.length + "/4, Puzzles solved " + g.solved.length + "/3";
+}
+
+// ---- Screen (GameWindow.refresh) ----
+function fillList(id, names, emptyText) {
+  const el = document.getElementById(id);
+  el.innerHTML = "";
+  if (names.length === 0) { el.innerHTML = "<option disabled>" + emptyText + "</option>"; return; }
+  for (const n of names) { const o = document.createElement("option"); o.textContent = n; el.appendChild(o); }
+}
+
+function renderPuzzleArea() {
+  const area = document.getElementById("puzzleArea");
+  const p = visiblePuzzleHere();
+  if (!p) { area.innerHTML = "<p class='small'>No puzzle in this room.</p>"; return; }
+  const status = g.solved.includes(p.name) ? " <span class='solved'>(Solved)</span>" : "";
+  let html = "<p><b>" + p.name + "</b>" + status + "</p><p>" + p.question + "</p>";
+  if (p.name === PANEL) {
+    const colors = { Red: "#c62828", Green: "#2e7d32", Blue: "#1565c0", Yellow: "#d4a400" };
+    html += "<div class='colors'>";
+    for (const c in colors) html += "<button style='background:" + colors[c] + "' onclick=\"act(()=>answerPuzzle(PANEL,'" + c + "'))\">" + c + "</button>";
+    html += "</div>";
+  } else {
+    html += "<div class='row'><input type='text' id='answer' placeholder='Your answer'>" +
+            "<button onclick=\"act(()=>answerPuzzle('" + p.name + "', document.getElementById('answer').value))\">Submit</button></div>";
+  }
+  area.innerHTML = html;
+}
+
+function render() {
+  document.getElementById("roomName").textContent = g.room;
+  document.getElementById("roomDesc").textContent = ROOMS[g.room].desc;
+  const exits = document.getElementById("exits");
+  exits.innerHTML = "";
+  for (const e of ROOMS[g.room].exits) {
+    const b = document.createElement("button");
+    const locked = e === OFFICE && !g.unlocked;
+    b.textContent = "Go to " + e + (locked ? " 🔒" : "");
+    if (locked) b.className = "locked";
+    b.onclick = () => act(() => move(e));
+    exits.appendChild(b);
+  }
+  fillList("roomItems", g.roomItems[g.room] || [], "(nothing here)");
+  const text = document.getElementById("search").value.trim().toLowerCase();
+  const matches = g.inv.filter(i => i.toLowerCase().includes(text));
+  fillList("inventory", matches, text ? "No items match." : "(empty)");
+  showItemDesc();
+  renderPuzzleArea();
+  const filter = document.getElementById("puzzleFilter").value;
+  document.getElementById("puzzleList").innerHTML = PUZZLES
+    .filter(p => isDiscovered(p))
+    .filter(p => filter === "All" || (filter === "Solved") === g.solved.includes(p.name))
+    .map(p => "<li>" + p.name + " — " + (g.solved.includes(p.name) ? "<span class='solved'>solved</span>" : "unsolved") + "</li>")
+    .join("") || "<li class='small'>None found yet</li>";
+  document.getElementById("clues").innerHTML = g.clues.map(c => "<li>" + c + "</li>").join("") || "<li class='small'>None yet</li>";
+  document.getElementById("summary").textContent = progressSummary();
+  document.getElementById("messages").innerHTML = msgs.map(m => "<li class='" + (m.isError ? "error" : "") + "'>" + m.text + "</li>").join("");
+  if (g.escaped) {
+    document.getElementById("endSummary").textContent = progressSummary();
+    document.getElementById("endDialog").classList.remove("hidden");
+  }
+}
+
+function showItemDesc() {
+  const name = document.getElementById("inventory").value;
+  document.getElementById("itemDesc").textContent = ITEM_DESC[name] || "";
+}
+
+function act(action) { action(); render(); }
+function save() { act(() => say("Saved (not really — prototype).")); }
+
+// ---- Start pop-up (Main) ----
+function showStart() {
+  document.getElementById("endDialog").classList.add("hidden");
+  document.getElementById("startDialog").classList.remove("hidden");
+}
+function startNew() {
+  newGame();
+  say("You wake up in the Storage Room. Find a way out.");
+  document.getElementById("startDialog").classList.add("hidden");
+  render();
+}
+function startContinue() {
+  if (!document.getElementById("hasSave").checked) {
+    newGame(); say("No saved game found. Started a new game.", true);
+  } else {
+    // Same state as the example save file in docs/03-class-design.md
+    newGame();
+    g.room = CAFE; g.visited = [STORAGE, KITCHEN, COUNTER, CAFE];
+    g.found = [BEANS, COFFEE, RECEIPT, KEYCARD]; g.inv = [RECEIPT, KEYCARD];
+    g.clues = ["1928", "heart by egg"]; g.solved = [REGISTER];
+    g.roomItems = { [STORAGE]: [], [CAFE]: [] };
+    say("Saved game loaded.");
+  }
+  document.getElementById("startDialog").classList.add("hidden");
+  render();
+}
+
+newGame();
+render();
+</script>
+</body>
+</html>

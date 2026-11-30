@@ -155,7 +155,7 @@ filters `FILTER_ALL`, `FILTER_SOLVED`, `FILTER_UNSOLVED`.
 | `answerPuzzle(String puzzleName, String answer)` → `String` | Already solved → "Already solved." · blank → "Type an answer first." · wrong → "That's not right." (Color Panel: "Wrong. The panel buzzes.") · right → `markSolved()` + `giveReward` |
 | `getVisiblePuzzleHere()` → `Puzzle` | The puzzle in the current room, or `null`. The Color Panel only counts once the Safe is solved |
 | `searchInventory(String text)` → `ArrayList<Item>` | Items whose name contains the text, ignoring case |
-| `getPuzzles(String filter)` → `ArrayList<Puzzle>` | All, solved, or unsolved puzzles (F13) |
+| `getPuzzles(String filter)` → `ArrayList<Puzzle>` | All, solved, or unsolved puzzles (F13), counting only discovered ones: Register once the Front Counter is visited, Safe once the Office is visited, Color Panel once the Safe is solved (D13) |
 | `getProgressSummary()` → `String` | "Rooms visited 3/5, Items found 2/5, Clues 1/4, Puzzles solved 1/3" |
 | `addClue(String clue)` | Adds a clue only if it isn't already in the list |
 | Getters: `getCurrentRoom()`, `getInventory()`, `getClues()`, `getVisitedRoomNames()`, `getFoundItemNames()`, `getAllPuzzles()`, `isOfficeUnlocked()`, `hasEscaped()` | Used by the UI and `SaveFile` |
@@ -178,7 +178,7 @@ filters `FILTER_ALL`, `FILTER_SOLVED`, `FILTER_UNSOLVED`.
 | Method | Purpose |
 |---|---|
 | `static save(Game game, String path)` → `boolean` | Writes one line per saved fact (format below). `false` if writing failed |
-| `static load(String path)` → `Game` | `new Game()`, then applies each line. Returns `null` if the file is missing, so the UI can show "No saved game found." Unknown lines are skipped |
+| `static load(String path)` → `Game` | `new Game()`, then applies each line. Returns `null` if the file is missing, so the UI can show "No saved game found. Started a new game." Unknown lines are skipped |
 | private `applyLine(Game game, String line)` | Splits on `\|` and calls the matching `Game` load helper based on the first field |
 
 **CSC110 concepts shown:** `static` methods, loops over lines, `String.split`, `if/else` on a record type. Beyond CSC110 (marked in code): file reading/writing, `try/catch`.
@@ -186,7 +186,7 @@ filters `FILTER_ALL`, `FILTER_SOLVED`, `FILTER_UNSOLVED`.
 ### UI classes (Swing: `// BEYOND CSC110`)
 | Class | Responsibility |
 |---|---|
-| `Main` | Entry point. Pop-up asks New Game or Continue. Continue calls `SaveFile.load`; on `null` shows "No saved game found." and starts a new game. Then opens `GameWindow`. |
+| `Main` | Entry point. Pop-up asks New Game or Continue. Continue calls `SaveFile.load`; on `null` shows "No saved game found. Started a new game." and starts a new game. Then opens `GameWindow`. |
 | `GameWindow` | Main play screen: room name and description, one button per exit, items-here list + Take, inventory list + Use + search box, puzzle area (text box + Submit, or 4 color buttons for the Color Panel), clues list, progress summary, message area, Save button. After each action it shows the returned message and refreshes everything. When `hasEscaped()` turns true, it shows a "You escaped!" pop-up with `getProgressSummary()`. |
 
 ## Where the rules live
@@ -205,9 +205,9 @@ filters `FILTER_ALL`, `FILTER_SOLVED`, `FILTER_UNSOLVED`.
 | Each clue is added only once | `Game.addClue` |
 | Escape needs the Back Door Key, in the Office, with all 3 puzzles solved | `Game.useItem` → `Game.tryEscape` |
 | Inventory search by name (contains, ignore case) | `Game.searchInventory` |
-| Puzzle filter: all / solved / unsolved | `Game.getPuzzles` |
+| Puzzle filter: all / solved / unsolved, only discovered puzzles (no spoilers) | `Game.getPuzzles` |
 | Progress counts come from what was actually discovered | `Game.getProgressSummary` |
-| A missing save file means "No saved game found." | `SaveFile.load` returns `null` → `Main` |
+| A missing save file means "No saved game found. Started a new game." | `SaveFile.load` returns `null` → `Main` |
 
 ## Save file format
 File: `data/save.txt`. One record per line, fields separated by `|`. The first field says what kind of record
