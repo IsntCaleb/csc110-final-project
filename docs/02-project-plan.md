@@ -40,7 +40,7 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 
 ## Rules I decided
 - **Map:** line-shaped, start in Storage Room, only the Office is locked (D3).
-- **Move:** you can only move through an exit of the current room. A locked exit gives "The office door is locked. It needs a keycard." and you don't move.
+- **Move:** you can only move through an exit of the current room. A locked exit gives "The office door is locked. The keycard must be around here somewhere..." and you don't move.
 - **Unlock:** using the Manager's Keycard **in the Storage Room** unlocks the Office exit for good. Using it anywhere else does nothing.
 - **Take:** taking an item moves it from the room to the inventory. It can't be taken twice.
 - **Use:** an item only works in the right place: Beans at the Espresso Machine (Kitchen), Keycard in the Storage Room, Back Door Key in the Office. The Coffee can be drunk anywhere.
@@ -57,7 +57,7 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 
 ## Features by priority
 ### Must (needed for requirements)
-- [ ] F1 World setup: 5 rooms, exits, 5 items, 3 puzzles, start in Storage Room
+- [x] F1 World setup: 5 rooms, exits, 5 items, 3 puzzles, start in Storage Room
 - [ ] F2 Room view: name, description, exits, items here, puzzle here
 - [ ] F3 Move between rooms (locked exit blocks you)
 - [ ] F4 Take item into inventory
@@ -80,7 +80,7 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 | When | Build | Done? |
 |---|---|---|
 | by Mon Nov 30 | Plan, class design, clickable HTML prototype | ☐ |
-| Mon Nov 30 | F1 model: rooms, exits, items, puzzles + tests for move/locked rules | ☐ |
+| Mon Nov 30 | F1 model: rooms, exits, items, puzzles + tests for move/locked rules | ☑ |
 | Tue Dec 1 | F3–F6 model rules (take, use, answer, reward once) + tests | ☐ |
 | Wed Dec 2 | Swing window: F2 room view, move buttons, messages (F8). **App is playable** | ☐ |
 | Thu Dec 3 | Wire take/use/puzzle answer, F7 clues, F11 escape ending | ☐ |

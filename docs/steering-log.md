@@ -75,3 +75,18 @@ You'll use these in your write-up and slides. Template:
   data. My Swing `GameWindow` needs the same refresh. Hidden puzzles can be worked out from visited rooms and
   solved puzzles, so the save file doesn't change.
 - **Next:** `/build-feature`: F1 model (rooms, exits, items, puzzles) + move/locked tests (Mon Nov 30).
+
+## 2026-11-30 — F1 World setup (+ move/locked rules)
+- **Goal:** Build the model behind the world: 5 rooms, exits, starting items, 3 puzzles, and the move/locked-door rules, with tests.
+- **What I asked for:** The next Must feature (F1) via /build-feature.
+- **How I steered / corrected Claude:**
+  - Before saying go, asked whether I could open and edit the files in VS Code myself. Claude put all the
+    player-facing text in Game.setupWorld() and explained which text is safe to change (descriptions) and
+    which needs care (names, answers).
+  - Rewrote text myself in Game.java: the locked-door message ("…The keycard must be around here somewhere..."),
+    the Café Floor and Front Counter descriptions, and a shorter Color Panel question.
+  - My message change made a test fail. Asked Claude to update the test and plan to match my wording.
+- **What I learned:** Tests check the exact text, so changing a message means changing its test too. A failing
+  test after an edit isn't always a bug; it can mean the test needs updating. Compile with test.sh / run.sh
+  (or the .bat files), not javac on one file.
+- **Next:** F3–F6 model rules: take, use, answer puzzles, reward once (Tue Dec 1).

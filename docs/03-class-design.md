@@ -160,6 +160,7 @@ filters `FILTER_ALL`, `FILTER_SOLVED`, `FILTER_UNSOLVED`.
 | `addClue(String clue)` | Adds a clue only if it isn't already in the list |
 | Getters: `getCurrentRoom()`, `getInventory()`, `getClues()`, `getVisitedRoomNames()`, `getFoundItemNames()`, `getAllPuzzles()`, `isOfficeUnlocked()`, `hasEscaped()` | Used by the UI and `SaveFile` |
 | private `setupWorld()` | Creates the 5 rooms and their exits, puts the Beans in Storage and the Keycard in the Café Floor, creates the 3 puzzles |
+| private `connect(Room first, Room second)` | Adds an exit both ways between two rooms (used by `setupWorld`) |
 | private `createItem(String name)` → `Item` | Makes an item with its description from its name (used for rewards, brewing, and loading) |
 | private `giveReward(Puzzle puzzle)` | Register → Receipt + "heart by egg" clue; Safe → nothing extra (Color Panel becomes visible); Color Panel → Back Door Key |
 | private `tryEscape()` → `String` | Wins only if all 3 puzzles are solved, otherwise "The door won't budge yet." |
