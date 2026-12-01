@@ -81,7 +81,7 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 |---|---|---|
 | by Mon Nov 30 | Plan, class design, clickable HTML prototype | ☐ |
 | Mon Nov 30 | F1 model: rooms, exits, items, puzzles + tests for move/locked rules | ☑ |
-| Tue Dec 1 | F3–F6 model rules (take, use, answer, reward once) + tests | ☐ |
+| Tue Dec 1 | F3–F6 model rules (take, use, answer, reward once) + tests | ☑ |
 | Wed Dec 2 | Swing window: F2 room view, move buttons, messages (F8). **App is playable** | ☐ |
 | Thu Dec 3 | Wire take/use/puzzle answer, F7 clues, F11 escape ending | ☐ |
 | Fri Dec 4 | F12 save/load + round-trip test (my biggest worry, so it gets a full day) | ☐ |

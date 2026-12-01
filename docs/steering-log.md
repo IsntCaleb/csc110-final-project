@@ -90,3 +90,18 @@ You'll use these in your write-up and slides. Template:
   test after an edit isn't always a bug; it can mean the test needs updating. Compile with test.sh / run.sh
   (or the .bat files), not javac on one file.
 - **Next:** F3–F6 model rules: take, use, answer puzzles, reward once (Tue Dec 1).
+
+## 2026-12-01 — F3–F6 model rules (take, use, answer, reward once)
+- **Goal:** Add take / use / puzzle-answer rules to Game with tests (Tue Dec 1 in the build order).
+- **What I asked for:** The next build-order item via /build-feature.
+- **How I steered / corrected Claude:**
+  - Rejected Claude's "There's no Coffee Beans here." message: the UI only lists items that are in the
+    room, so it can never happen. Replaced it with "Nothing to take here." for an empty room.
+  - Added my own Use messages: "Please select an item." (nothing selected) and "Nothing to use."
+    (empty inventory), and asked for "You drink the coffee. " before the 1928 clue.
+  - Told Claude to check my changes for problems and wait for an explicit "go" before building.
+    Claude kept the checks in Game (not just the window) so they can be tested, and reused
+    "Please select an item." for Take with nothing selected.
+- **What I learned:** The order of checks matters: "Already solved." has to come before the answer check
+  or the reward would be given again. Ran `bash test.sh` myself with `!` in Claude Code (10 tests pass).
+- **Next:** Swing GameWindow: room view, move buttons, messages (Wed Dec 2). App becomes playable.

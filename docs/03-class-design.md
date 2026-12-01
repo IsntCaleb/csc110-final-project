@@ -150,9 +150,9 @@ filters `FILTER_ALL`, `FILTER_SOLVED`, `FILTER_UNSOLVED`.
 |---|---|
 | `Game()` constructor | New game: calls `setupWorld()`, starts in the Storage Room, marks it visited |
 | `move(String roomName)` → `String` | Rejects it if the current room has no exit there, or if it's the Office and `officeUnlocked` is `false`. Otherwise moves, marks visited; entering the Office adds its 2 clues |
-| `takeItem(String itemName)` → `String` | Moves an item from the room to the inventory and records it as found |
-| `useItem(String itemName)` → `String` | `if/else` on item + room: brew (Beans in Kitchen), drink (Coffee anywhere), unlock (Keycard in Storage; if already unlocked: "The office door is already unlocked."), escape (Back Door Key in Office). Otherwise "Nothing happens." |
-| `answerPuzzle(String puzzleName, String answer)` → `String` | Already solved → "Already solved." · blank → "Type an answer first." · wrong → "That's not right." (Color Panel: "Wrong. The panel buzzes.") · right → `markSolved()` + `giveReward` |
+| `takeItem(String itemName)` → `String` | Room empty → "Nothing to take here." · nothing selected (`null`) → "Please select an item." · otherwise moves the item from the room to the inventory and records it as found |
+| `useItem(String itemName)` → `String` | Inventory empty → "Nothing to use." · nothing selected (`null`) → "Please select an item." · then `if/else` on item + room: brew (Beans in Kitchen), drink (Coffee anywhere: "You drink the coffee. Written on the bottom of the cup: 1928"), unlock (Keycard in Storage; if already unlocked: "The office door is already unlocked."), escape (Back Door Key in Office). Otherwise "Nothing happens." |
+| `answerPuzzle(String puzzleName, String answer)` → `String` | Puzzle not here (or Color Panel before the Safe) → "Nothing to solve here." · already solved → "Already solved." · blank → "Type an answer first." · wrong → "That's not right." (Color Panel: "Wrong. The panel buzzes.") · right → `markSolved()` + `giveReward` |
 | `getVisiblePuzzleHere()` → `Puzzle` | The puzzle in the current room, or `null`. The Color Panel only counts once the Safe is solved |
 | `searchInventory(String text)` → `ArrayList<Item>` | Items whose name contains the text, ignoring case |
 | `getPuzzles(String filter)` → `ArrayList<Puzzle>` | All, solved, or unsolved puzzles (F13), counting only discovered ones: Register once the Front Counter is visited, Safe once the Office is visited, Color Panel once the Safe is solved (D13) |
@@ -164,6 +164,9 @@ filters `FILTER_ALL`, `FILTER_SOLVED`, `FILTER_UNSOLVED`.
 | private `createItem(String name)` → `Item` | Makes an item with its description from its name (used for rewards, brewing, and loading) |
 | private `giveReward(Puzzle puzzle)` | Register → Receipt + "heart by egg" clue; Safe → nothing extra (Color Panel becomes visible); Color Panel → Back Door Key |
 | private `tryEscape()` → `String` | Wins only if all 3 puzzles are solved, otherwise "The door won't budge yet." |
+| private `addToInventory(Item item)` | Adds to the inventory and to `foundItemNames` (once) |
+| private `unlockOffice()` → `String` | Sets `officeUnlocked`, or says it is already unlocked |
+| private `isPuzzleHere(Puzzle puzzle)` → `boolean` | Puzzle is in this room; the Color Panel also needs the Safe solved |
 | private `findRoom(String name)`, `findPuzzle(String name)`, `findInventoryItem(String name)` | Loop-and-compare lookups, or `null` |
 | Load helpers: `restoreCurrentRoom(name)`, `restoreVisited(name)`, `restoreFound(name)` (also removes it from whatever room it was lying in), `restoreInventoryItem(name)`, `restoreSolved(puzzleName)`, `restoreOfficeUnlocked()` | One small method per save-file line type; `SaveFile` calls them (`CLUE` lines just use `addClue`) |
 
