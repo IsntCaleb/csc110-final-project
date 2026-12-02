@@ -105,3 +105,11 @@ You'll use these in your write-up and slides. Template:
 - **What I learned:** The order of checks matters: "Already solved." has to come before the answer check
   or the reward would be given again. Ran `bash test.sh` myself with `!` in Claude Code (10 tests pass).
 - **Next:** Swing GameWindow: room view, move buttons, messages (Wed Dec 2). App becomes playable.
+
+## 2026-12-02 — Swing GameWindow (room view, move buttons, messages)
+- **Goal:** Make the app playable: show the current room, move buttons, and a message area (F2, F3, F8).
+- **What I asked for:** The Wed Dec 2 build-order item: the Swing window.
+- **How I steered / corrected Claude:**
+  - Ran the app myself and checked that the UI worked properly before marking it done.
+- **What I learned:** Wait until the UI is complete before changing how it looks.
+- **Next:** Wire take/use/puzzle answers, F7 clues, F11 escape ending (Thu Dec 3).

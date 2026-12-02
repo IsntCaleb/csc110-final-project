@@ -58,8 +58,8 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 ## Features by priority
 ### Must (needed for requirements)
 - [x] F1 World setup: 5 rooms, exits, 5 items, 3 puzzles, start in Storage Room
-- [ ] F2 Room view: name, description, exits, items here, puzzle here
-- [ ] F3 Move between rooms (locked exit blocks you)
+- [x] F2 Room view: name, description, exits, items here, puzzle here
+- [x] F3 Move between rooms (locked exit blocks you)
 - [ ] F4 Take item into inventory
 - [ ] F5 Use item: brew, drink, unlock Office, escape
 - [ ] F6 Puzzles: enter answer, check it, give the reward once
@@ -82,7 +82,7 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 | by Mon Nov 30 | Plan, class design, clickable HTML prototype | ☐ |
 | Mon Nov 30 | F1 model: rooms, exits, items, puzzles + tests for move/locked rules | ☑ |
 | Tue Dec 1 | F3–F6 model rules (take, use, answer, reward once) + tests | ☑ |
-| Wed Dec 2 | Swing window: F2 room view, move buttons, messages (F8). **App is playable** | ☐ |
+| Wed Dec 2 | Swing window: F2 room view, move buttons, messages (F8). **App is playable** | ☑ |
 | Thu Dec 3 | Wire take/use/puzzle answer, F7 clues, F11 escape ending | ☐ |
 | Fri Dec 4 | F12 save/load + round-trip test (my biggest worry, so it gets a full day) | ☐ |
 | Sat Dec 5 | F9 search, F10 summary, start screen, sample save file | ☐ |
