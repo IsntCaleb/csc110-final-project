@@ -22,6 +22,10 @@ public class Game {
     public static final String SAFE = "Safe";
     public static final String COLOR_PANEL = "Color Panel";
 
+    // How many items and clues exist in the whole game (for the progress summary).
+    public static final int TOTAL_ITEMS = 5;
+    public static final int TOTAL_CLUES = 4;
+
     private ArrayList<Room> rooms;
     private ArrayList<Puzzle> puzzles;
     private ArrayList<Item> inventory;
@@ -152,6 +156,20 @@ public class Game {
     // Load helper: SaveFile calls this when the save file says the Office was unlocked.
     public void restoreOfficeUnlocked() {
         officeUnlocked = true;
+    }
+
+    // Counts what the player has actually discovered so far, e.g. for the Progress box and the end screen.
+    public String getProgressSummary() {
+        int solvedCount = 0;
+        for (Puzzle puzzle : puzzles) {
+            if (puzzle.isSolved()) {
+                solvedCount++;
+            }
+        }
+        return "Rooms visited " + visitedRoomNames.size() + "/" + rooms.size()
+                + ", Items found " + foundItemNames.size() + "/" + TOTAL_ITEMS
+                + ", Clues " + clues.size() + "/" + TOTAL_CLUES
+                + ", Puzzles solved " + solvedCount + "/" + puzzles.size();
     }
 
     public Room getCurrentRoom() {

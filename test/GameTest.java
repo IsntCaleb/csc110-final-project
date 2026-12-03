@@ -131,4 +131,19 @@ public class GameTest {
         game.useItem(Game.BACK_DOOR_KEY);
         assertTrue(game.hasEscaped());
     }
+
+    @Test
+    void progressSummaryCountsOnlyWhatWasDiscovered() {
+        Game game = new Game();
+        assertEquals("Rooms visited 1/5, Items found 0/5, Clues 0/4, Puzzles solved 0/3",
+                game.getProgressSummary());
+
+        game.takeItem(Game.BEANS);
+        game.move(Game.KITCHEN);
+        game.useItem(Game.BEANS);
+        game.useItem(Game.COFFEE);
+        game.move(Game.FRONT_COUNTER);
+        assertEquals("Rooms visited 3/5, Items found 2/5, Clues 1/4, Puzzles solved 0/3",
+                game.getProgressSummary());
+    }
 }

@@ -136,3 +136,16 @@ You'll use these in your write-up and slides. Template:
 - **What I learned:** The Color Panel answer is checked in Game (answerPuzzle → isCorrect) with all the
   other rules, so it can be tested without the window. The window only shows the message that comes back.
 - **Next:** F10 progress summary + F11 escape end screen, then F12 save/load (Fri Dec 4).
+
+## 2026-12-03 — F10 Progress summary + F11 escape end screen
+- **Goal:** Show progress counts during play and a real end screen when you escape.
+- **What I asked for:** F10 + F11 together via /build-feature; said "go" to the mini-plan.
+- **How I steered / corrected Claude:**
+  - Decided that Quit on the end screen closes the app (Claude had asked whether to close it or
+    leave the finished game on screen).
+  - Ran the app myself; when I realised I hadn't tested Play again, I asked Claude to relaunch
+    so I could check it before calling the feature done.
+- **What I learned:** The item total is a constant (TOTAL_ITEMS) because used items (Beans, Coffee)
+  disappear and the 5 items are never all in one list. foundItemNames remembers them, so the count
+  never goes down.
+- **Next:** F12 save/load + round-trip test (Fri Dec 4), then F9 search and F8 feedback check.

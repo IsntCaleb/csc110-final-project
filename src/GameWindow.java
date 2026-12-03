@@ -17,9 +17,11 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 
 // The main play screen. It shows the current room, its exits, items, and puzzle,
-// your inventory, discovered clues, and a message line. Every button just calls a Game method and then redraws the screen.
+// your inventory, discovered clues, progress, and a message line. Every button just calls a Game method and then redraws the screen.
 // BEYOND CSC110: "extends JFrame" means GameWindow IS a window and gets all of JFrame's abilities (inheritance).
 public class GameWindow extends JFrame {
+    private static final String START_MESSAGE = "You wake up on the cold floor of the storage room...";
+
     private Game game;
 
     private JLabel roomNameLabel;
@@ -33,6 +35,7 @@ public class GameWindow extends JFrame {
     private JPanel puzzleControlsPanel;
     private JTextField answerField;
     private DefaultListModel<String> cluesModel;
+    private JTextArea progressArea;
     private JLabel messageLabel;
 
     public GameWindow(Game game) {
@@ -42,7 +45,7 @@ public class GameWindow extends JFrame {
         add(buildMiddleArea(), BorderLayout.CENTER);
         add(buildSideArea(), BorderLayout.EAST);
         add(buildMessageArea(), BorderLayout.SOUTH);
-        showMessage("You wake up on the cold floor of the storage room...");
+        showMessage(START_MESSAGE);
         refresh();
         setSize(850, 600);
         setLocationRelativeTo(null);
@@ -99,7 +102,7 @@ public class GameWindow extends JFrame {
         return panel;
     }
 
-    // Right side of the window: the inventory (with a Use button) on top, discovered clues below.
+    // Right side of the window: the inventory (with a Use button) on top, discovered clues below, progress at the bottom.
     private JPanel buildSideArea() {
         inventoryModel = new DefaultListModel<Item>();
         inventoryList = new JList<Item>(inventoryModel);
@@ -111,10 +114,25 @@ public class GameWindow extends JFrame {
         cluesPanel.setBorder(BorderFactory.createTitledBorder("Clues"));
         cluesPanel.add(new JScrollPane(new JList<String>(cluesModel)), BorderLayout.CENTER);
 
-        JPanel panel = new JPanel(new GridLayout(2, 1, 0, 8));
-        panel.add(listWithButton("Inventory", inventoryList, useButton));
-        panel.add(cluesPanel);
+        JPanel listsPanel = new JPanel(new GridLayout(2, 1, 0, 8));
+        listsPanel.add(listWithButton("Inventory", inventoryList, useButton));
+        listsPanel.add(cluesPanel);
+
+        JPanel panel = new JPanel(new BorderLayout(0, 8));
+        panel.add(listsPanel, BorderLayout.CENTER);
+        panel.add(buildProgressArea(), BorderLayout.SOUTH);
         panel.setPreferredSize(new Dimension(220, 0));
+        return panel;
+    }
+
+    // The "Progress" box: one line per count (rooms, items, clues, puzzles), filled in by refresh.
+    private JPanel buildProgressArea() {
+        progressArea = new JTextArea(4, 15);
+        progressArea.setEditable(false);
+        progressArea.setOpaque(false);
+        JPanel panel = new JPanel(new BorderLayout());
+        panel.setBorder(BorderFactory.createTitledBorder("Progress"));
+        panel.add(progressArea, BorderLayout.CENTER);
         return panel;
     }
 
@@ -147,6 +165,12 @@ public class GameWindow extends JFrame {
         refreshInventory();
         refreshPuzzle();
         refreshClues();
+        progressArea.setText(onePerLine(game.getProgressSummary()));
+    }
+
+    // The summary puts ", " between counts; this swaps each one for a new line so it fits a narrow box.
+    private String onePerLine(String summary) {
+        return summary.replace(", ", "\n");
     }
 
     // One button per exit. Clicking it asks the Game to move there.
@@ -254,8 +278,26 @@ public class GameWindow extends JFrame {
         showMessage(message);
         refresh();
         if (game.hasEscaped()) {
-            // BEYOND CSC110: JOptionPane shows a small pop-up box with an OK button.
-            JOptionPane.showMessageDialog(this, message, "You escaped!", JOptionPane.INFORMATION_MESSAGE);
+            showEndScreen();
+        }
+    }
+
+    // The end screen: a pop-up with the final progress summary and two buttons.
+    // "Play again" starts a fresh Game in this same window; "Quit" (or closing the pop-up) closes the app.
+    private void showEndScreen() {
+        String text = "The back door creaks open and you step into the sunlight.\n\n"
+                + onePerLine(game.getProgressSummary());
+        String[] choices = {"Play again", "Quit"};
+        // BEYOND CSC110: showOptionDialog shows a pop-up with our own buttons and returns the index of the one clicked.
+        int choice = JOptionPane.showOptionDialog(this, text, "You escaped!", JOptionPane.DEFAULT_OPTION,
+                JOptionPane.INFORMATION_MESSAGE, null, choices, choices[0]);
+        if (choice == 0) {
+            game = new Game();
+            showMessage(START_MESSAGE);
+            refresh();
+        } else {
+            // BEYOND CSC110: dispose() closes this window; it's the only window, so the app ends.
+            dispose();
         }
     }
 

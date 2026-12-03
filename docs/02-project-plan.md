@@ -66,8 +66,8 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 - [x] F7 Discovered clues list
 - [ ] F8 Clear feedback message for every rejected action
 - [ ] F9 Inventory search by name
-- [ ] F10 Progress summary
-- [ ] F11 Escape ending + end screen with summary
+- [x] F10 Progress summary
+- [x] F11 Escape ending + end screen with summary
 - [ ] F12 Save / Continue / New Game + shipped mid-game `data/save.txt` + README walkthrough
 ### Should (makes it good)
 - [ ] F13 Puzzle filter: show all / solved / unsolved (only puzzles discovered so far, D13)
