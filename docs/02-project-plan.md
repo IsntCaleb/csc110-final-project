@@ -62,8 +62,8 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 - [x] F3 Move between rooms (locked exit blocks you)
 - [x] F4 Take item into inventory
 - [x] F5 Use item: brew, drink, unlock Office, escape
-- [ ] F6 Puzzles: enter answer, check it, give the reward once
-- [ ] F7 Discovered clues list
+- [x] F6 Puzzles: enter answer, check it, give the reward once
+- [x] F7 Discovered clues list
 - [ ] F8 Clear feedback message for every rejected action
 - [ ] F9 Inventory search by name
 - [ ] F10 Progress summary

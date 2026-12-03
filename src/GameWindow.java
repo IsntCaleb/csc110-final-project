@@ -14,9 +14,10 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
+import javax.swing.JTextField;
 
 // The main play screen. It shows the current room, its exits, items, and puzzle,
-// your inventory, and a message line. Every button just calls a Game method and then redraws the screen.
+// your inventory, discovered clues, and a message line. Every button just calls a Game method and then redraws the screen.
 // BEYOND CSC110: "extends JFrame" means GameWindow IS a window and gets all of JFrame's abilities (inheritance).
 public class GameWindow extends JFrame {
     private Game game;
@@ -28,7 +29,10 @@ public class GameWindow extends JFrame {
     private JList<Item> itemsHereList;
     private DefaultListModel<Item> inventoryModel;
     private JList<Item> inventoryList;
-    private JLabel puzzleLabel;
+    private JTextArea puzzleQuestionArea;
+    private JPanel puzzleControlsPanel;
+    private JTextField answerField;
+    private DefaultListModel<String> cluesModel;
     private JLabel messageLabel;
 
     public GameWindow(Game game) {
@@ -36,11 +40,11 @@ public class GameWindow extends JFrame {
         this.game = game;
         add(buildRoomArea(), BorderLayout.NORTH);
         add(buildMiddleArea(), BorderLayout.CENTER);
-        add(buildInventoryArea(), BorderLayout.EAST);
+        add(buildSideArea(), BorderLayout.EAST);
         add(buildMessageArea(), BorderLayout.SOUTH);
         showMessage("You wake up on the cold floor of the storage room...");
         refresh();
-        setSize(850, 550);
+        setSize(850, 600);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
@@ -76,19 +80,40 @@ public class GameWindow extends JFrame {
         takeButton.addActionListener(event -> takeSelectedItem());
         panel.add(listWithButton("Items here", itemsHereList, takeButton));
 
-        puzzleLabel = new JLabel();
-        puzzleLabel.setBorder(BorderFactory.createTitledBorder("Puzzle here"));
-        panel.add(puzzleLabel);
+        panel.add(buildPuzzleArea());
         return panel;
     }
 
-    // Right side of the window: the inventory list with a Use button under it.
-    private JPanel buildInventoryArea() {
+    // The "Puzzle here" box: the question on top, answer controls underneath (filled in by refreshPuzzle).
+    private JPanel buildPuzzleArea() {
+        JPanel panel = new JPanel(new BorderLayout());
+        panel.setBorder(BorderFactory.createTitledBorder("Puzzle here"));
+        puzzleQuestionArea = new JTextArea(2, 40);
+        puzzleQuestionArea.setEditable(false);
+        puzzleQuestionArea.setLineWrap(true);
+        puzzleQuestionArea.setWrapStyleWord(true);
+        puzzleQuestionArea.setOpaque(false);
+        puzzleControlsPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        panel.add(puzzleQuestionArea, BorderLayout.CENTER);
+        panel.add(puzzleControlsPanel, BorderLayout.SOUTH);
+        return panel;
+    }
+
+    // Right side of the window: the inventory (with a Use button) on top, discovered clues below.
+    private JPanel buildSideArea() {
         inventoryModel = new DefaultListModel<Item>();
         inventoryList = new JList<Item>(inventoryModel);
         JButton useButton = new JButton("Use");
         useButton.addActionListener(event -> useSelectedItem());
-        JPanel panel = listWithButton("Inventory", inventoryList, useButton);
+
+        cluesModel = new DefaultListModel<String>();
+        JPanel cluesPanel = new JPanel(new BorderLayout());
+        cluesPanel.setBorder(BorderFactory.createTitledBorder("Clues"));
+        cluesPanel.add(new JScrollPane(new JList<String>(cluesModel)), BorderLayout.CENTER);
+
+        JPanel panel = new JPanel(new GridLayout(2, 1, 0, 8));
+        panel.add(listWithButton("Inventory", inventoryList, useButton));
+        panel.add(cluesPanel);
         panel.setPreferredSize(new Dimension(220, 0));
         return panel;
     }
@@ -121,6 +146,7 @@ public class GameWindow extends JFrame {
         refreshItemsHere(room);
         refreshInventory();
         refreshPuzzle();
+        refreshClues();
     }
 
     // One button per exit. Clicking it asks the Game to move there.
@@ -152,19 +178,65 @@ public class GameWindow extends JFrame {
         }
     }
 
+    // Shows the puzzle here (if any) and the right controls: 4 color buttons for the
+    // Color Panel, or a text box + Submit for the others.
     private void refreshPuzzle() {
+        puzzleControlsPanel.removeAll();
         Puzzle puzzle = game.getVisiblePuzzleHere();
         if (puzzle == null) {
-            puzzleLabel.setText("Nothing to solve here.");
-        } else if (puzzle.isSolved()) {
-            puzzleLabel.setText(puzzle.getName() + " (solved)");
+            puzzleQuestionArea.setText("Nothing to solve here.");
         } else {
-            puzzleLabel.setText(puzzle.getName() + ": " + puzzle.getQuestion());
+            String text = puzzle.getName() + ": " + puzzle.getQuestion();
+            if (puzzle.isSolved()) {
+                text = puzzle.getName() + " (solved)";
+            }
+            puzzleQuestionArea.setText(text);
+            if (puzzle.getName().equals(Game.COLOR_PANEL)) {
+                addColorButtons(puzzle.getName());
+            } else {
+                addAnswerBox(puzzle.getName());
+            }
+        }
+        // BEYOND CSC110: Swing must be told to re-layout and repaint after controls are swapped.
+        puzzleControlsPanel.revalidate();
+        puzzleControlsPanel.repaint();
+    }
+
+    // A text box and a Submit button that sends what was typed to the Game.
+    private void addAnswerBox(String puzzleName) {
+        answerField = new JTextField(12);
+        JButton submitButton = new JButton("Submit");
+        submitButton.addActionListener(event -> submitAnswer(puzzleName, answerField.getText()));
+        puzzleControlsPanel.add(answerField);
+        puzzleControlsPanel.add(submitButton);
+    }
+
+    // One button per color. Clicking a color sends that color's name as the answer.
+    private void addColorButtons(String puzzleName) {
+        String[] colors = {"Red", "Green", "Blue", "Yellow"};
+        for (String color : colors) {
+            JButton button = new JButton(color);
+            button.addActionListener(event -> submitAnswer(puzzleName, color));
+            puzzleControlsPanel.add(button);
+        }
+    }
+
+    private void refreshClues() {
+        cluesModel.clear();
+        for (String clue : game.getClues()) {
+            cluesModel.addElement(clue);
         }
     }
 
     private void moveTo(String roomName) {
         String message = game.move(roomName);
+        showMessage(message);
+        refresh();
+    }
+
+    // Sends an answer to the Game and shows what it says (wrong, solved, already solved...).
+    private void submitAnswer(String puzzleName, String answer) {
+        String message = game.answerPuzzle(puzzleName, answer);
         showMessage(message);
         refresh();
     }

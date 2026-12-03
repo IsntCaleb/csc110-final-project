@@ -124,3 +124,15 @@ You'll use these in your write-up and slides. Template:
 - **What I learned:** The window only calls Game methods and shows the message they return. "Nothing
   selected" is passed to Game as null, and Game decides the message.
 - **Next:** F6 puzzle answer box + Color Panel buttons, F7 clues list, F11 escape end screen.
+
+## 2026-12-03 — F6 Puzzles + F7 Clues in the window
+- **Goal:** Wire puzzle answers and the clues list into GameWindow (second half of the Thu Dec 3 item).
+- **What I asked for:** The next feature via /build-feature; said "go" to the mini-plan (GameWindow only,
+  no new tests because the puzzle rules were already tested).
+- **How I steered / corrected Claude:**
+  - Ran the app myself and checked the puzzle steps before letting F6/F7 be ticked.
+  - Noticed the escape didn't really end the game yet and asked when the end screen would be handled.
+    Claude pointed out F11 was "a task for today," and suggested building F10 + F11 together next.
+- **What I learned:** The Color Panel answer is checked in Game (answerPuzzle → isCorrect) with all the
+  other rules, so it can be tested without the window. The window only shows the message that comes back.
+- **Next:** F10 progress summary + F11 escape end screen, then F12 save/load (Fri Dec 4).
