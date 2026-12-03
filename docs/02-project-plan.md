@@ -60,8 +60,8 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 - [x] F1 World setup: 5 rooms, exits, 5 items, 3 puzzles, start in Storage Room
 - [x] F2 Room view: name, description, exits, items here, puzzle here
 - [x] F3 Move between rooms (locked exit blocks you)
-- [ ] F4 Take item into inventory
-- [ ] F5 Use item: brew, drink, unlock Office, escape
+- [x] F4 Take item into inventory
+- [x] F5 Use item: brew, drink, unlock Office, escape
 - [ ] F6 Puzzles: enter answer, check it, give the reward once
 - [ ] F7 Discovered clues list
 - [ ] F8 Clear feedback message for every rejected action

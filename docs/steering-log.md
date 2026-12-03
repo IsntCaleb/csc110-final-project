@@ -113,3 +113,14 @@ You'll use these in your write-up and slides. Template:
   - Ran the app myself and checked that the UI worked properly before marking it done.
 - **What I learned:** Wait until the UI is complete before changing how it looks.
 - **Next:** Wire take/use/puzzle answers, F7 clues, F11 escape ending (Thu Dec 3).
+
+## 2026-12-03 — F4 Take + F5 Use in the window (+ escape pop-up)
+- **Goal:** Wire Take and Use into GameWindow (first half of the Thu Dec 3 build-order item).
+- **What I asked for:** The next feature via /build-feature. Claude proposed splitting Thursday into two
+  chats (Take/Use now; puzzles, clues, and the end screen next).
+- **How I steered / corrected Claude:**
+  - Chose to add the simple "You escaped!" pop-up now instead of waiting for F11.
+  - Ran the app myself and checked every Take/Use step before letting F4/F5 be ticked.
+- **What I learned:** The window only calls Game methods and shows the message they return. "Nothing
+  selected" is passed to Game as null, and Game decides the message.
+- **Next:** F6 puzzle answer box + Color Panel buttons, F7 clues list, F11 escape end screen.

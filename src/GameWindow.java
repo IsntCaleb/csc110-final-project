@@ -1,4 +1,5 @@
 import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
@@ -9,12 +10,13 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JList;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 
 // The main play screen. It shows the current room, its exits, items, and puzzle,
-// and a message line. Every button just calls a Game method and then redraws the screen.
+// your inventory, and a message line. Every button just calls a Game method and then redraws the screen.
 // BEYOND CSC110: "extends JFrame" means GameWindow IS a window and gets all of JFrame's abilities (inheritance).
 public class GameWindow extends JFrame {
     private Game game;
@@ -23,6 +25,9 @@ public class GameWindow extends JFrame {
     private JTextArea descriptionArea;
     private JPanel exitsPanel;
     private DefaultListModel<Item> itemsHereModel;
+    private JList<Item> itemsHereList;
+    private DefaultListModel<Item> inventoryModel;
+    private JList<Item> inventoryList;
     private JLabel puzzleLabel;
     private JLabel messageLabel;
 
@@ -31,10 +36,11 @@ public class GameWindow extends JFrame {
         this.game = game;
         add(buildRoomArea(), BorderLayout.NORTH);
         add(buildMiddleArea(), BorderLayout.CENTER);
+        add(buildInventoryArea(), BorderLayout.EAST);
         add(buildMessageArea(), BorderLayout.SOUTH);
         showMessage("You wake up on the cold floor of the storage room...");
         refresh();
-        setSize(700, 500);
+        setSize(850, 550);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
@@ -65,14 +71,34 @@ public class GameWindow extends JFrame {
         panel.add(exitsPanel);
 
         itemsHereModel = new DefaultListModel<Item>();
-        JList<Item> itemsHereList = new JList<Item>(itemsHereModel);
-        JScrollPane itemsScroll = new JScrollPane(itemsHereList);
-        itemsScroll.setBorder(BorderFactory.createTitledBorder("Items here"));
-        panel.add(itemsScroll);
+        itemsHereList = new JList<Item>(itemsHereModel);
+        JButton takeButton = new JButton("Take");
+        takeButton.addActionListener(event -> takeSelectedItem());
+        panel.add(listWithButton("Items here", itemsHereList, takeButton));
 
         puzzleLabel = new JLabel();
         puzzleLabel.setBorder(BorderFactory.createTitledBorder("Puzzle here"));
         panel.add(puzzleLabel);
+        return panel;
+    }
+
+    // Right side of the window: the inventory list with a Use button under it.
+    private JPanel buildInventoryArea() {
+        inventoryModel = new DefaultListModel<Item>();
+        inventoryList = new JList<Item>(inventoryModel);
+        JButton useButton = new JButton("Use");
+        useButton.addActionListener(event -> useSelectedItem());
+        JPanel panel = listWithButton("Inventory", inventoryList, useButton);
+        panel.setPreferredSize(new Dimension(220, 0));
+        return panel;
+    }
+
+    // A titled box with a list on top and one button under it (used for "Items here" and "Inventory").
+    private JPanel listWithButton(String title, JList<Item> list, JButton button) {
+        JPanel panel = new JPanel(new BorderLayout());
+        panel.setBorder(BorderFactory.createTitledBorder(title));
+        panel.add(new JScrollPane(list), BorderLayout.CENTER);
+        panel.add(button, BorderLayout.SOUTH);
         return panel;
     }
 
@@ -93,6 +119,7 @@ public class GameWindow extends JFrame {
         descriptionArea.setText(room.getDescription());
         refreshExits(room);
         refreshItemsHere(room);
+        refreshInventory();
         refreshPuzzle();
     }
 
@@ -118,6 +145,13 @@ public class GameWindow extends JFrame {
         }
     }
 
+    private void refreshInventory() {
+        inventoryModel.clear();
+        for (Item item : game.getInventory()) {
+            inventoryModel.addElement(item);
+        }
+    }
+
     private void refreshPuzzle() {
         Puzzle puzzle = game.getVisiblePuzzleHere();
         if (puzzle == null) {
@@ -133,6 +167,33 @@ public class GameWindow extends JFrame {
         String message = game.move(roomName);
         showMessage(message);
         refresh();
+    }
+
+    // Asks the Game to take whatever is selected in "Items here" (null if nothing is selected).
+    private void takeSelectedItem() {
+        String message = game.takeItem(selectedName(itemsHereList));
+        showMessage(message);
+        refresh();
+    }
+
+    // Asks the Game to use whatever is selected in the inventory, then checks for a win.
+    private void useSelectedItem() {
+        String message = game.useItem(selectedName(inventoryList));
+        showMessage(message);
+        refresh();
+        if (game.hasEscaped()) {
+            // BEYOND CSC110: JOptionPane shows a small pop-up box with an OK button.
+            JOptionPane.showMessageDialog(this, message, "You escaped!", JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
+
+    // The name of the item selected in a list, or null if nothing is selected.
+    private String selectedName(JList<Item> list) {
+        Item item = list.getSelectedValue();
+        if (item == null) {
+            return null;
+        }
+        return item.getName();
     }
 
     private void showMessage(String message) {
