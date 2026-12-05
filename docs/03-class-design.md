@@ -190,7 +190,7 @@ filters `FILTER_ALL`, `FILTER_SOLVED`, `FILTER_UNSOLVED`.
 ### UI classes (Swing: `// BEYOND CSC110`)
 | Class | Responsibility |
 |---|---|
-| `Main` | Entry point. Pop-up asks New Game or Continue. Continue calls `SaveFile.load`; on `null` shows "No saved game found. Started a new game." and starts a new game. Then opens `GameWindow`. |
+| `Main` | Entry point. Pop-up asks New Game or Continue. Continue calls `SaveFile.load`; on `null` shows "No saved game found. Started a new game." and starts a new game. Then opens `GameWindow` and, after Continue, shows the load result with `GameWindow.showMessage`. |
 | `GameWindow` | Main play screen: room name and description, one button per exit, items-here list + Take, inventory list + Use + search box, puzzle area (text box + Submit, or 4 color buttons for the Color Panel), clues list, progress summary, message area, Save button. After each action it shows the returned message and refreshes everything. When `hasEscaped()` turns true, it shows a "You escaped!" end screen with `getProgressSummary()` and Play again (fresh `Game` in the same window) / Quit (closes the app) buttons. |
 
 ## Where the rules live

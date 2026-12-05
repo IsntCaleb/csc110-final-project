@@ -68,7 +68,8 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 - [ ] F9 Inventory search by name
 - [x] F10 Progress summary
 - [x] F11 Escape ending + end screen with summary
-- [ ] F12 Save / Continue / New Game + shipped mid-game `data/save.txt` + README walkthrough
+- [x] F12a Save / Continue / New Game (SaveFile + Save button + start pop-up + round-trip tests)
+- [ ] F12b Shipped mid-game `data/save.txt` + README walkthrough
 ### Should (makes it good)
 - [ ] F13 Puzzle filter: show all / solved / unsolved (only puzzles discovered so far, D13)
 - [ ] F14 Action log: the last few messages stay visible, not just the newest
@@ -84,7 +85,7 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 | Tue Dec 1 | F3–F6 model rules (take, use, answer, reward once) + tests | ☑ |
 | Wed Dec 2 | Swing window: F2 room view, move buttons, messages (F8). **App is playable** | ☑ |
 | Thu Dec 3 | Wire take/use/puzzle answer, F7 clues, F11 escape ending | ☐ |
-| Fri Dec 4 | F12 save/load + round-trip test (my biggest worry, so it gets a full day) | ☐ |
+| Fri Dec 4 | F12 save/load + round-trip test (my biggest worry, so it gets a full day) | ☑ |
 | Sat Dec 5 | F9 search, F10 summary, start screen, sample save file | ☐ |
 | Sun Dec 6 | Should features (F13, F14), play through the full checklist | ☐ |
 | **Mon Dec 7** | **Feature freeze**: all Musts working. Fresh-download test of `run.sh` | ☐ |
@@ -119,8 +120,8 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 | 14 | Search the inventory for "key" | Shows Manager's Keycard + Back Door Key only | ☐ |
 | 15 | Search for "pizza" | "No items match." | ☐ |
 | 16 | Check the progress summary mid-game | Counts match what I actually found (e.g. 3/5 rooms, 2/3 puzzles) | ☐ |
-| 17 | Save, close the app, reopen, Continue | Same room, inventory, clues, solved puzzles, Office still unlocked, Beans not back in the Storage Room | ☐ |
-| 18 | Continue with no save file | "No saved game found. Started a new game." | ☐ |
+| 17 | Save, close the app, reopen, Continue | Same room, inventory, clues, solved puzzles, Office still unlocked, Beans not back in the Storage Room | ☑ |
+| 18 | Continue with no save file | "No saved game found. Started a new game." | ☑ |
 | 19 | Use the Back Door Key with all 3 solved | End screen: "You escaped!" + full summary (5/5, 3/3…) | ☐ |
 | 20 | Fresh download → Continue (instructor) | Starts mid-game from the shipped `data/save.txt`; can finish using the README walkthrough | ☐ |
 

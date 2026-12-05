@@ -152,7 +152,19 @@ public class GameWindow extends JFrame {
         messageLabel = new JLabel();
         messageLabel.setFont(new Font("SansSerif", Font.ITALIC, 14));
         panel.add(messageLabel, BorderLayout.CENTER);
+        JButton saveButton = new JButton("Save");
+        saveButton.addActionListener(event -> saveGame());
+        panel.add(saveButton, BorderLayout.EAST);
         return panel;
+    }
+
+    // Writes the game to data/save.txt and says whether it worked.
+    private void saveGame() {
+        if (SaveFile.save(game, SaveFile.DEFAULT_PATH)) {
+            showMessage("Game saved.");
+        } else {
+            showMessage("Could not save the game.");
+        }
     }
 
     // Redraws everything from the Game's current state.
@@ -310,7 +322,8 @@ public class GameWindow extends JFrame {
         return item.getName();
     }
 
-    private void showMessage(String message) {
+    // Public so Main can show a different first message (e.g. after Continue).
+    public void showMessage(String message) {
         messageLabel.setText(message);
     }
 }

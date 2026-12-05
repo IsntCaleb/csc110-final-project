@@ -158,6 +158,44 @@ public class Game {
         officeUnlocked = true;
     }
 
+    // Load helper: puts the player in the saved room (ignored if the name is unknown).
+    public void restoreCurrentRoom(String roomName) {
+        Room room = findRoom(roomName);
+        if (room != null) {
+            currentRoom = room;
+        }
+    }
+
+    // Load helper: remembers a room was visited (each name only once).
+    public void restoreVisited(String roomName) {
+        if (findRoom(roomName) != null && !visitedRoomNames.contains(roomName)) {
+            visitedRoomNames.add(roomName);
+        }
+    }
+
+    // Load helper: remembers an item was found, and takes it off the floor of whatever room it started in.
+    public void restoreFound(String itemName) {
+        if (!foundItemNames.contains(itemName)) {
+            foundItemNames.add(itemName);
+        }
+        for (Room room : rooms) {
+            room.removeItem(itemName);
+        }
+    }
+
+    // Load helper: puts an item back in the inventory.
+    public void restoreInventoryItem(String itemName) {
+        inventory.add(createItem(itemName));
+    }
+
+    // Load helper: marks a puzzle as solved, without giving its reward again (the reward is in the save already).
+    public void restoreSolved(String puzzleName) {
+        Puzzle puzzle = findPuzzle(puzzleName);
+        if (puzzle != null) {
+            puzzle.markSolved();
+        }
+    }
+
     // Counts what the player has actually discovered so far, e.g. for the Progress box and the end screen.
     public String getProgressSummary() {
         int solvedCount = 0;

@@ -149,3 +149,15 @@ You'll use these in your write-up and slides. Template:
   disappear and the 5 items are never all in one list. foundItemNames remembers them, so the count
   never goes down.
 - **Next:** F12 save/load + round-trip test (Fri Dec 4), then F9 search and F8 feedback check.
+
+## 2026-12-04 — F12a Save / Continue / New Game
+- **Goal:** Save the game to data/save.txt and reopen it with Continue (Fri Dec 4 item, my biggest worry).
+- **What I asked for:** /build-feature; said "go" to F12 and decided to leave F8 (feedback messages)
+  for later refinement since it's mostly built into the existing messages.
+- **How I steered / corrected Claude:**
+  - Simplified Claude's test steps: instead of deleting data/save.txt to test "No saved game found",
+    I clicked Continue on the very first run, before any save existed.
+  - Ran the app myself and checked Continue, Save, and reopen before letting #17/#18 be ticked.
+- **What I learned:** Loading uses restoreSolved instead of answerPuzzle, because answerPuzzle would
+  call giveReward and hand out a second Receipt (it also only works in the puzzle's own room).
+- **Next:** F9 inventory search, F12b sample data/save.txt + README walkthrough, F8 message check (Sat Dec 5).
