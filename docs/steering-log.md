@@ -172,3 +172,16 @@ You'll use these in your write-up and slides. Template:
 - **What I learned:** Search lowercases BOTH the search text and the item name, because `contains`
   treats K and k as different letters, so "KEY" or "key" both match "Manager's Keycard".
 - **Next:** F12b shipped mid-game data/save.txt + README walkthrough, then F8 message check.
+
+## 2026-12-05 — F12b Shipped sample save + README walkthrough
+- **Goal:** Ship a halfway data/save.txt so the instructor can Continue and finish, plus a README walkthrough.
+- **What I asked for:** /build-feature F12b; named the game "Abandoned Grounds" for the README.
+- **How I steered / corrected Claude:**
+  - Asked whether the shipped save would break with future code changes, before saying go.
+  - Turned down Claude's extra test (shippedSaveUsesRealNames): I only plan to change descriptions and
+    puzzle messages, which aren't saved, so a guard test for names wasn't worth it.
+  - Ran the app myself: Continue loaded the Café Floor state, and walkthrough steps 5–8 reached the escape.
+- **What I learned:** The save only stores names. Loading always builds a fresh world with new Game()
+  first, then applies each line; a name that no longer matches (e.g. a renamed room) is skipped, so
+  you'd start in the Storage Room.
+- **Next:** F8 message check, then /final-writeup.

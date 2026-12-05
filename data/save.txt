@@ -1,0 +1,14 @@
+ROOM|Café Floor
+VISITED|Storage Room
+VISITED|Kitchen
+VISITED|Front Counter
+VISITED|Café Floor
+FOUND|Coffee Beans
+FOUND|Cup of Coffee
+FOUND|Receipt
+FOUND|Manager's Keycard
+INV|Receipt
+INV|Manager's Keycard
+CLUE|1928
+CLUE|heart by egg
+SOLVED|Cash Register

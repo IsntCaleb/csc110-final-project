@@ -69,7 +69,7 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 - [x] F10 Progress summary
 - [x] F11 Escape ending + end screen with summary
 - [x] F12a Save / Continue / New Game (SaveFile + Save button + start pop-up + round-trip tests)
-- [ ] F12b Shipped mid-game `data/save.txt` + README walkthrough
+- [x] F12b Shipped mid-game `data/save.txt` + README walkthrough
 ### Should (makes it good)
 - [ ] F13 Puzzle filter: show all / solved / unsolved (only puzzles discovered so far, D13)
 - [ ] F14 Action log: the last few messages stay visible, not just the newest
@@ -123,7 +123,7 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 | 17 | Save, close the app, reopen, Continue | Same room, inventory, clues, solved puzzles, Office still unlocked, Beans not back in the Storage Room | ☑ |
 | 18 | Continue with no save file | "No saved game found. Started a new game." | ☑ |
 | 19 | Use the Back Door Key with all 3 solved | End screen: "You escaped!" + full summary (5/5, 3/3…) | ☐ |
-| 20 | Fresh download → Continue (instructor) | Starts mid-game from the shipped `data/save.txt`; can finish using the README walkthrough | ☐ |
+| 20 | Fresh download → Continue (instructor) | Starts mid-game from the shipped `data/save.txt`; can finish using the README walkthrough | ☑ |
 
 **Demo story (3–5 min):** New Game → locked Office (#2) → beans → coffee → clue (#3, #5) → wrong then right
 Register code (#6, #8, #9) → Keycard opens Office (#10) → Save, close, reopen (#17) → Safe + Color Panel (#12, #13)
