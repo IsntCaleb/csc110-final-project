@@ -2,6 +2,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.ArrayList;
 import org.junit.jupiter.api.Test;
 
 // Checks the Game rules: where you start and where you're allowed to walk.
@@ -145,5 +146,24 @@ public class GameTest {
         game.move(Game.FRONT_COUNTER);
         assertEquals("Rooms visited 3/5, Items found 2/5, Clues 1/4, Puzzles solved 0/3",
                 game.getProgressSummary());
+    }
+
+    @Test
+    void searchFindsItemsContainingTextIgnoringCase() {
+        Game game = new Game();
+        game.restoreInventoryItem(Game.KEYCARD);
+        game.restoreInventoryItem(Game.RECEIPT);
+        game.restoreInventoryItem(Game.BACK_DOOR_KEY);
+        ArrayList<Item> results = game.searchInventory("KEY");
+        assertEquals(2, results.size());
+        assertEquals(Game.KEYCARD, results.get(0).getName());
+        assertEquals(Game.BACK_DOOR_KEY, results.get(1).getName());
+    }
+
+    @Test
+    void searchWithNoMatchReturnsEmptyList() {
+        Game game = new Game();
+        game.restoreInventoryItem(Game.RECEIPT);
+        assertTrue(game.searchInventory("pizza").isEmpty());
     }
 }

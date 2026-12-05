@@ -210,6 +210,18 @@ public class Game {
                 + ", Puzzles solved " + solvedCount + "/" + puzzles.size();
     }
 
+    // Returns the inventory items whose name contains the search text, ignoring upper/lower case.
+    public ArrayList<Item> searchInventory(String text) {
+        String lowerText = text.trim().toLowerCase();
+        ArrayList<Item> matches = new ArrayList<Item>();
+        for (Item item : inventory) {
+            if (item.getName().toLowerCase().contains(lowerText)) {
+                matches.add(item);
+            }
+        }
+        return matches;
+    }
+
     public Room getCurrentRoom() {
         return currentRoom;
     }

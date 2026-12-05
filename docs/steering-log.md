@@ -161,3 +161,14 @@ You'll use these in your write-up and slides. Template:
 - **What I learned:** Loading uses restoreSolved instead of answerPuzzle, because answerPuzzle would
   call giveReward and hand out a second Receipt (it also only works in the puzzle's own room).
 - **Next:** F9 inventory search, F12b sample data/save.txt + README walkthrough, F8 message check (Sat Dec 5).
+
+## 2026-12-05 — F9 Inventory search
+- **Goal:** Search the inventory by name (a Must requirement).
+- **What I asked for:** /build-feature; said "go" to Claude's F9 mini-plan (search box + Search button,
+  inventory list shows everything again after any action).
+- **How I steered / corrected Claude:**
+  - Ran the app myself and checked the search (match, no match, blank search) before calling it done.
+  - Decided to leave my personal test save out of the commit; the shipped sample save comes in F12b.
+- **What I learned:** Search lowercases BOTH the search text and the item name, because `contains`
+  treats K and k as different letters, so "KEY" or "key" both match "Manager's Keycard".
+- **Next:** F12b shipped mid-game data/save.txt + README walkthrough, then F8 message check.

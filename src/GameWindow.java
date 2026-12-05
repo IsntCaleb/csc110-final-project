@@ -34,6 +34,7 @@ public class GameWindow extends JFrame {
     private JTextArea puzzleQuestionArea;
     private JPanel puzzleControlsPanel;
     private JTextField answerField;
+    private JTextField searchField;
     private DefaultListModel<String> cluesModel;
     private JTextArea progressArea;
     private JLabel messageLabel;
@@ -114,8 +115,11 @@ public class GameWindow extends JFrame {
         cluesPanel.setBorder(BorderFactory.createTitledBorder("Clues"));
         cluesPanel.add(new JScrollPane(new JList<String>(cluesModel)), BorderLayout.CENTER);
 
+        JPanel inventoryPanel = listWithButton("Inventory", inventoryList, useButton);
+        inventoryPanel.add(buildSearchRow(), BorderLayout.NORTH);
+
         JPanel listsPanel = new JPanel(new GridLayout(2, 1, 0, 8));
-        listsPanel.add(listWithButton("Inventory", inventoryList, useButton));
+        listsPanel.add(inventoryPanel);
         listsPanel.add(cluesPanel);
 
         JPanel panel = new JPanel(new BorderLayout(0, 8));
@@ -123,6 +127,17 @@ public class GameWindow extends JFrame {
         panel.add(buildProgressArea(), BorderLayout.SOUTH);
         panel.setPreferredSize(new Dimension(220, 0));
         return panel;
+    }
+
+    // A text box and Search button that sit above the inventory list.
+    private JPanel buildSearchRow() {
+        searchField = new JTextField(8);
+        JButton searchButton = new JButton("Search");
+        searchButton.addActionListener(event -> searchInventory());
+        JPanel row = new JPanel(new BorderLayout(4, 0));
+        row.add(searchField, BorderLayout.CENTER);
+        row.add(searchButton, BorderLayout.EAST);
+        return row;
     }
 
     // The "Progress" box: one line per count (rooms, items, clues, puzzles), filled in by refresh.
@@ -207,10 +222,27 @@ public class GameWindow extends JFrame {
         }
     }
 
+    // Shows the whole inventory and empties the search box (called after every action).
     private void refreshInventory() {
+        searchField.setText("");
+        showInventoryItems(game.getInventory());
+    }
+
+    private void showInventoryItems(ArrayList<Item> items) {
         inventoryModel.clear();
-        for (Item item : game.getInventory()) {
+        for (Item item : items) {
             inventoryModel.addElement(item);
+        }
+    }
+
+    // Shows only the inventory items matching the search box. A blank search shows everything.
+    private void searchInventory() {
+        ArrayList<Item> matches = game.searchInventory(searchField.getText());
+        showInventoryItems(matches);
+        if (matches.isEmpty()) {
+            messageLabel.setText("No items match.");
+        } else {
+            messageLabel.setText("Found " + matches.size() + " matching item(s).");
         }
     }
 
