@@ -31,7 +31,7 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 | A puzzle depends on an earlier discovery | F6: Register needs the coffee code; Safe needs the receipt | Must |
 | Clear feedback for invalid moves, unavailable items, incorrect actions | F8 Feedback messages (built into F3–F6) | Must |
 | Solved puzzles can't give their reward again | F6: solved puzzle says "already solved", no reward | Must |
-| Inventory search by name **or** puzzle filter by solved status | F9 Inventory search (Must), F13 Puzzle filter (Should) | Must |
+| Inventory search by name **or** puzzle filter by solved status | F9 Inventory search (Must); F13 Puzzle filter dropped (D15) | Must |
 | Progress summary based on actual discoveries | F10 Progress summary | Must |
 | Reachable escape ending that requires all 3 puzzles | F11 Escape + end screen | Must |
 | Save and reopen room, inventory, puzzle states, world changes | F12 Save / Continue / New Game | Must |
@@ -71,7 +71,7 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 - [x] F12a Save / Continue / New Game (SaveFile + Save button + start pop-up + round-trip tests)
 - [x] F12b Shipped mid-game `data/save.txt` + README walkthrough
 ### Should (makes it good)
-- [ ] F13 Puzzle filter: show all / solved / unsolved (only puzzles discovered so far, D13)
+- ~~F13 Puzzle filter: show all / solved / unsolved~~ Dropped (D15): would clutter the UI; the puzzle in each room is already shown
 - [x] F14 Action log: the last few messages stay visible, not just the newest
 ### Could (stretch)
 - [ ] F15 Countdown timer: escape before time runs out (time left is saved too)
@@ -87,7 +87,7 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 | Thu Dec 3 | Wire take/use/puzzle answer, F7 clues, F11 escape ending | ☑ |
 | Fri Dec 4 | F12 save/load + round-trip test (my biggest worry, so it gets a full day) | ☑ |
 | Sat Dec 5 | F9 search, F10 summary, start screen, sample save file | ☑ |
-| Sun Dec 6 | Should features (F13, F14), play through the full checklist | ☐ |
+| Sun Dec 6 | Should feature F14 (F13 dropped, D15), play through the full checklist | ☐ |
 | **Mon Dec 7** | **Feature freeze**: all Musts working. Fresh-download test of `run.sh` | ☐ |
 | Dec 7 – Dec 9 | Bug fixes, concept map, write-up, slides, demo practice | ☐ |
 

@@ -31,6 +31,7 @@ public class GameWindow extends JFrame {
     private JList<Item> itemsHereList;
     private DefaultListModel<Item> inventoryModel;
     private JList<Item> inventoryList;
+    private JTextArea itemDescriptionArea;
     private JTextArea puzzleQuestionArea;
     private JPanel puzzleControlsPanel;
     private JTextField answerField;
@@ -50,7 +51,7 @@ public class GameWindow extends JFrame {
         add(buildMessageArea(), BorderLayout.SOUTH);
         showMessage(START_MESSAGE);
         refresh();
-        setSize(850, 600);
+        setSize(850, 720);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
@@ -105,30 +106,51 @@ public class GameWindow extends JFrame {
         return panel;
     }
 
-    // Right side of the window: the inventory (with a Use button) on top, discovered clues below, progress at the bottom.
+    // Right side of the window: the inventory fills the top, the progress and clues box sits at the bottom.
     private JPanel buildSideArea() {
-        inventoryModel = new DefaultListModel<Item>();
-        inventoryList = new JList<Item>(inventoryModel);
-        JButton useButton = new JButton("Use");
-        useButton.addActionListener(event -> useSelectedItem());
-
-        cluesModel = new DefaultListModel<String>();
-        JPanel cluesPanel = new JPanel(new BorderLayout());
-        cluesPanel.setBorder(BorderFactory.createTitledBorder("Clues"));
-        cluesPanel.add(new JScrollPane(new JList<String>(cluesModel)), BorderLayout.CENTER);
-
-        JPanel inventoryPanel = listWithButton("Inventory", inventoryList, useButton);
-        inventoryPanel.add(buildSearchRow(), BorderLayout.NORTH);
-
-        JPanel listsPanel = new JPanel(new GridLayout(2, 1, 0, 8));
-        listsPanel.add(inventoryPanel);
-        listsPanel.add(cluesPanel);
-
         JPanel panel = new JPanel(new BorderLayout(0, 8));
-        panel.add(listsPanel, BorderLayout.CENTER);
+        panel.add(buildInventoryArea(), BorderLayout.CENTER);
         panel.add(buildProgressArea(), BorderLayout.SOUTH);
         panel.setPreferredSize(new Dimension(220, 0));
         return panel;
+    }
+
+    // The "Inventory" box: search row on top, the list in the middle,
+    // and the selected item's description above the Use button at the bottom.
+    private JPanel buildInventoryArea() {
+        inventoryModel = new DefaultListModel<Item>();
+        inventoryList = new JList<Item>(inventoryModel);
+        // BEYOND CSC110: this lambda runs every time the selected inventory item changes.
+        inventoryList.addListSelectionListener(event -> showSelectedDescription());
+        JButton useButton = new JButton("Use");
+        useButton.addActionListener(event -> useSelectedItem());
+
+        itemDescriptionArea = new JTextArea(2, 15);
+        itemDescriptionArea.setEditable(false);
+        itemDescriptionArea.setLineWrap(true);
+        itemDescriptionArea.setWrapStyleWord(true);
+        itemDescriptionArea.setOpaque(false);
+
+        JPanel bottom = new JPanel(new BorderLayout());
+        bottom.add(itemDescriptionArea, BorderLayout.CENTER);
+        bottom.add(useButton, BorderLayout.SOUTH);
+
+        JPanel panel = new JPanel(new BorderLayout());
+        panel.setBorder(BorderFactory.createTitledBorder("Inventory"));
+        panel.add(buildSearchRow(), BorderLayout.NORTH);
+        panel.add(new JScrollPane(inventoryList), BorderLayout.CENTER);
+        panel.add(bottom, BorderLayout.SOUTH);
+        return panel;
+    }
+
+    // Shows the description of the selected inventory item, or nothing if no item is selected.
+    private void showSelectedDescription() {
+        Item item = inventoryList.getSelectedValue();
+        if (item == null) {
+            itemDescriptionArea.setText("");
+        } else {
+            itemDescriptionArea.setText(item.getDescription());
+        }
     }
 
     // A text box and Search button that sit above the inventory list.
@@ -142,18 +164,28 @@ public class GameWindow extends JFrame {
         return row;
     }
 
-    // The "Progress" box: one line per count (rooms, items, clues, puzzles), filled in by refresh.
+    // The "Progress" box: one line per count (rooms, items, clues, puzzles) on top,
+    // then the list of clues found so far. Both are filled in by refresh.
     private JPanel buildProgressArea() {
         progressArea = new JTextArea(4, 15);
         progressArea.setEditable(false);
         progressArea.setOpaque(false);
-        JPanel panel = new JPanel(new BorderLayout());
+
+        cluesModel = new DefaultListModel<String>();
+        JList<String> cluesList = new JList<String>(cluesModel);
+        cluesList.setVisibleRowCount(4);
+        JPanel cluesPanel = new JPanel(new BorderLayout());
+        cluesPanel.add(new JLabel("Clues found:"), BorderLayout.NORTH);
+        cluesPanel.add(new JScrollPane(cluesList), BorderLayout.CENTER);
+
+        JPanel panel = new JPanel(new BorderLayout(0, 4));
         panel.setBorder(BorderFactory.createTitledBorder("Progress"));
-        panel.add(progressArea, BorderLayout.CENTER);
+        panel.add(progressArea, BorderLayout.NORTH);
+        panel.add(cluesPanel, BorderLayout.CENTER);
         return panel;
     }
 
-    // A titled box with a list on top and one button under it (used for "Items here" and "Inventory").
+    // A titled box with a list on top and one button under it (used for "Items here").
     private JPanel listWithButton(String title, JList<Item> list, JButton button) {
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBorder(BorderFactory.createTitledBorder(title));

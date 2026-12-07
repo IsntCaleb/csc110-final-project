@@ -72,3 +72,8 @@ Newest at the bottom. Template:
 **Decided:** A new model class `ActionLog` keeps the last 5 messages, newest first (F14). `GameWindow.showMessage` adds each message to it and shows them in a 5-line box, with the newest marked `>`. The log is not saved; Play again clears it. Error messages are not colored red.
 **Why:** "Keep only the last 5" is a rule, so it goes in a class without Swing where tests can check it. It isn't part of `Game` because some messages ("Game saved.", search results) come from the window, not the game. Saving the log and red errors add extra beyond-CSC110 code for little benefit.
 **Other options:** Keep the list inside `GameWindow` (untestable); store it in `Game` and save it; color errors red as in the prototype.
+
+## D15: Drop F13 Puzzle filter
+**Decided:** F13 (puzzle list with All / Solved / Unsolved filter) will not be built. `Game.getPuzzles` was never written and is removed from the class design. D13's no-spoiler rule for the puzzle list no longer applies, since there is no list.
+**Why:** I don't want to clutter the UI, and the puzzle in the current room is already shown in the "Puzzle here" box. The requirement is "inventory search **or** puzzle filter", and F9 Inventory search already covers it.
+**Other options:** Build the filter as planned; show a puzzle list without a filter.

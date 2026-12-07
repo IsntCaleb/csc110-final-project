@@ -28,7 +28,6 @@ classDiagram
         +answerPuzzle(String puzzleName, String answer) String
         +getVisiblePuzzleHere() Puzzle
         +searchInventory(String text) ArrayList~Item~
-        +getPuzzles(String filter) ArrayList~Puzzle~
         +getProgressSummary() String
     }
     class Room {
@@ -157,11 +156,10 @@ filters `FILTER_ALL`, `FILTER_SOLVED`, `FILTER_UNSOLVED`.
 | `Game()` constructor | New game: calls `setupWorld()`, starts in the Storage Room, marks it visited |
 | `move(String roomName)` → `String` | Rejects it if the current room has no exit there, or if it's the Office and `officeUnlocked` is `false`. Otherwise moves, marks visited; entering the Office adds its 2 clues |
 | `takeItem(String itemName)` → `String` | Room empty → "Nothing to take here." · nothing selected (`null`) → "Please select an item." · otherwise moves the item from the room to the inventory and records it as found |
-| `useItem(String itemName)` → `String` | Inventory empty → "Nothing to use." · nothing selected (`null`) → "Please select an item." · then `if/else` on item + room: brew (Beans in Kitchen), drink (Coffee anywhere: "You drink the coffee. Written on the bottom of the cup: 1928"), unlock (Keycard in Storage; if already unlocked: "The office door is already unlocked."), escape (Back Door Key in Office). Otherwise "Nothing happens." |
+| `useItem(String itemName)` → `String` | Inventory empty → "Nothing to use." · nothing selected (`null`) → "Please select an item." · then `if/else` on item + room: brew (Beans in Kitchen), drink (Coffee anywhere: "You drink the coffee. The number 1928 is written on the bottom of the cup."), unlock (Keycard in Storage; if already unlocked: "The office door is already unlocked."), escape (Back Door Key in Office). Otherwise "Nothing happens." |
 | `answerPuzzle(String puzzleName, String answer)` → `String` | Puzzle not here (or Color Panel before the Safe) → "Nothing to solve here." · already solved → "Already solved." · blank → "Type an answer first." · wrong → "That's not right." (Color Panel: "Wrong. The panel buzzes.") · right → `markSolved()` + `giveReward` |
 | `getVisiblePuzzleHere()` → `Puzzle` | The puzzle in the current room, or `null`. The Color Panel only counts once the Safe is solved |
 | `searchInventory(String text)` → `ArrayList<Item>` | Items whose name contains the text, ignoring case |
-| `getPuzzles(String filter)` → `ArrayList<Puzzle>` | All, solved, or unsolved puzzles (F13), counting only discovered ones: Register once the Front Counter is visited, Safe once the Office is visited, Color Panel once the Safe is solved (D13) |
 | `getProgressSummary()` → `String` | "Rooms visited 3/5, Items found 2/5, Clues 1/4, Puzzles solved 1/3" |
 | `addClue(String clue)` | Adds a clue only if it isn't already in the list |
 | Getters: `getCurrentRoom()`, `getInventory()`, `getClues()`, `getVisitedRoomNames()`, `getFoundItemNames()`, `getAllPuzzles()`, `isOfficeUnlocked()`, `hasEscaped()` | Used by the UI and `SaveFile` |
@@ -232,7 +230,6 @@ filters `FILTER_ALL`, `FILTER_SOLVED`, `FILTER_UNSOLVED`.
 | Each clue is added only once | `Game.addClue` |
 | Escape needs the Back Door Key, in the Office, with all 3 puzzles solved | `Game.useItem` → `Game.tryEscape` |
 | Inventory search by name (contains, ignore case) | `Game.searchInventory` |
-| Puzzle filter: all / solved / unsolved, only discovered puzzles (no spoilers) | `Game.getPuzzles` |
 | Progress counts come from what was actually discovered | `Game.getProgressSummary` |
 | A missing save file means "No saved game found. Started a new game." | `SaveFile.load` returns `null` → `Main` |
 

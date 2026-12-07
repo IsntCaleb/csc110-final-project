@@ -201,3 +201,23 @@ You'll use these in your write-up and slides. Template:
 - **What I learned:** showMessage can be private because only GameWindow calls it; startLog must be
   public because Main (another class) calls it (encapsulation).
 - **Next:** F13 puzzle filter, then feature freeze Mon Dec 7 (fresh-download test of run.sh).
+
+## 2026-12-07 — Description edits, item descriptions in inventory, drop F13
+- **Goal:** Reword room/item/puzzle text, then fix whatever that uncovered.
+- **What I asked for:** Compile and test after my own text edits in Game; fix the typo, add the period,
+  and update the failing test; show item descriptions; drop F13.
+- **How I steered / corrected Claude:**
+  - Wrote the new descriptions myself, then asked Claude to check nothing broke (one test failed on
+    the new coffee message).
+  - Kept the coffee hint removed on purpose: nobody could read a number on the bottom of a full cup.
+  - Ran the app and noticed item descriptions never appeared anywhere, which led to the new
+    description area in the inventory.
+  - Turned down showing descriptions for items in the room (inventory only).
+  - Caught a layout bug: after the change I couldn't select inventory items (the list got squashed).
+  - Chose the fix: a taller window, and moving Clues into the Progress box to save space.
+  - Dropped F13 Puzzle filter: I don't want to clutter the UI, and the puzzle in each room is
+    already shown (D15).
+- **What I learned:** Tests that compare exact strings break on any rewording. Item descriptions
+  existed in the model but were never shown, because no UI code called getDescription(). In Swing,
+  new parts squeeze old ones unless the window gets more room.
+- **Next:** Feature freeze Mon Dec 7: fresh-download test of run.sh, then /final-writeup.

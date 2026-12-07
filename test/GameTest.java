@@ -69,7 +69,7 @@ public class GameTest {
         assertEquals(Game.COFFEE, game.getInventory().get(0).getName());
         assertEquals(1, game.getInventory().size());
 
-        assertEquals("You drink the coffee. Written on the bottom of the cup: 1928", game.useItem(Game.COFFEE));
+        assertEquals("You drink the coffee. The number 1928 is written on the bottom of the cup.", game.useItem(Game.COFFEE));
         assertTrue(game.getInventory().isEmpty());
         assertTrue(game.getClues().contains("1928"));
     }

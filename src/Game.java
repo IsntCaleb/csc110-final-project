@@ -101,7 +101,7 @@ public class Game {
         } else if (name.equals(COFFEE)) {
             inventory.remove(item);
             addClue("1928");
-            return "You drink the coffee. Written on the bottom of the cup: 1928";
+            return "You drink the coffee. The number 1928 is written on the bottom of the cup.";
         } else if (name.equals(KEYCARD) && here.equals(STORAGE)) {
             return unlockOffice();
         } else if (name.equals(BACK_DOOR_KEY) && here.equals(OFFICE)) {
@@ -261,7 +261,7 @@ public class Game {
         Room counter = new Room(FRONT_COUNTER, "The ordering counter. The cash register still opens, but you need the CODE.");
         Room kitchen = new Room(KITCHEN, "A greasy kitchen. An old espresso machine still hums on the counter.");
         Room storage = new Room(STORAGE, "You wake up on cold concrete between shelves of dusty boxes. The office door has a card reader.");
-        Room office = new Room(OFFICE, "A cramped office. A whiteboard reads \"I hate RGB\". A safe under the desk has a sticker: \"A=1\". The Back Door is here.");
+        Room office = new Room(OFFICE, "A cramped office. A whiteboard reads \"I hate RGB\". A safe under the desk has a sticker that says \"A=1\". The Back Door is here.");
 
         connect(cafe, counter);
         connect(counter, kitchen);
@@ -294,7 +294,7 @@ public class Game {
         if (name.equals(BEANS)) {
             description = "A sack of dark roast beans. Smells like they'd still brew.";
         } else if (name.equals(COFFEE)) {
-            description = "A hot cup of espresso. Something is written on the bottom of the cup.";
+            description = "A hot cup of espresso. It smells delicious.";
         } else if (name.equals(KEYCARD)) {
             description = "A plastic card labeled MANAGER.";
         } else if (name.equals(RECEIPT)) {
@@ -339,7 +339,7 @@ public class Game {
         if (name.equals(REGISTER)) {
             addToInventory(createItem(RECEIPT));
             addClue("heart by egg");
-            return "Correct! The register opens. You find a Receipt.";
+            return "Correct! The register opens. You find a Receipt with a heart drawn on it signed \"egg\".";
         } else if (name.equals(SAFE)) {
             return "Correct! The safe clicks open. Inside is a panel with four colored buttons.";
         }
