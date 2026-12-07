@@ -87,8 +87,8 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 | Thu Dec 3 | Wire take/use/puzzle answer, F7 clues, F11 escape ending | ☑ |
 | Fri Dec 4 | F12 save/load + round-trip test (my biggest worry, so it gets a full day) | ☑ |
 | Sat Dec 5 | F9 search, F10 summary, start screen, sample save file | ☑ |
-| Sun Dec 6 | Should feature F14 (F13 dropped, D15), play through the full checklist | ☐ |
-| **Mon Dec 7** | **Feature freeze**: all Musts working. Fresh-download test of `run.sh` | ☐ |
+| Sun Dec 6 | Should feature F14 (F13 dropped, D15), play through the full checklist | ☑ |
+| **Mon Dec 7** | **Feature freeze**: all Musts working. Fresh-download test of `run.sh` | ☑ |
 | Dec 7 – Dec 9 | Bug fixes, concept map, write-up, slides, demo practice | ☐ |
 
 ## Risks

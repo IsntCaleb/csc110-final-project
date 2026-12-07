@@ -221,3 +221,16 @@ You'll use these in your write-up and slides. Template:
   existed in the model but were never shown, because no UI code called getDescription(). In Swing,
   new parts squeeze old ones unless the window gets more room.
 - **Next:** Feature freeze Mon Dec 7: fresh-download test of run.sh, then /final-writeup.
+
+## 2026-12-07 — Fresh-download test (feature freeze)
+- **Goal:** Pick the next feature, or confirm the project works from a fresh GitHub download.
+- **What I asked for:** No stretch features yet; do the fresh-download test of run.sh instead.
+- **How I steered / corrected Claude:**
+  - Turned down Claude's suggestion to build F16 (text map) on feature-freeze day and chose
+    the fresh-download test instead.
+  - Launched the app myself from the fresh clone, clicked Continue on the shipped save, and played
+    to "You escaped!" (Claude can't see the GUI).
+- **What I learned:** A fresh clone only has what's actually on GitHub, so it catches files that
+  were never pushed. A missing class means a compile error. A missing data/save.txt means Continue
+  starts a new game. A missing JUnit jar means the tests can't run.
+- **Next:** /final-writeup (concept map first), then slides and demo practice.
