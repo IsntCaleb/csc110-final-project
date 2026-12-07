@@ -17,7 +17,7 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 
 // The main play screen. It shows the current room, its exits, items, and puzzle,
-// your inventory, discovered clues, progress, and a message line. Every button just calls a Game method and then redraws the screen.
+// your inventory, discovered clues, progress, and the last 5 messages. Every button just calls a Game method and then redraws the screen.
 // BEYOND CSC110: "extends JFrame" means GameWindow IS a window and gets all of JFrame's abilities (inheritance).
 public class GameWindow extends JFrame {
     private static final String START_MESSAGE = "You wake up on the cold floor of the storage room...";
@@ -37,11 +37,13 @@ public class GameWindow extends JFrame {
     private JTextField searchField;
     private DefaultListModel<String> cluesModel;
     private JTextArea progressArea;
-    private JLabel messageLabel;
+    private JTextArea messageArea;
+    private ActionLog actionLog;
 
     public GameWindow(Game game) {
         super("Abandoned Grounds");
         this.game = game;
+        actionLog = new ActionLog();
         add(buildRoomArea(), BorderLayout.NORTH);
         add(buildMiddleArea(), BorderLayout.CENTER);
         add(buildSideArea(), BorderLayout.EAST);
@@ -160,13 +162,14 @@ public class GameWindow extends JFrame {
         return panel;
     }
 
-    // Bottom of the window: one line that shows the result of the last action.
+    // Bottom of the window: the last 5 messages, newest on top, and the Save button.
     private JPanel buildMessageArea() {
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-        messageLabel = new JLabel();
-        messageLabel.setFont(new Font("SansSerif", Font.ITALIC, 14));
-        panel.add(messageLabel, BorderLayout.CENTER);
+        messageArea = new JTextArea(ActionLog.MAX_MESSAGES, 40);
+        messageArea.setEditable(false);
+        messageArea.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        panel.add(messageArea, BorderLayout.CENTER);
         JButton saveButton = new JButton("Save");
         saveButton.addActionListener(event -> saveGame());
         panel.add(saveButton, BorderLayout.EAST);
@@ -240,9 +243,9 @@ public class GameWindow extends JFrame {
         ArrayList<Item> matches = game.searchInventory(searchField.getText());
         showInventoryItems(matches);
         if (matches.isEmpty()) {
-            messageLabel.setText("No items match.");
+            showMessage("No items match.");
         } else {
-            messageLabel.setText("Found " + matches.size() + " matching item(s).");
+            showMessage("Found " + matches.size() + " matching item(s).");
         }
     }
 
@@ -337,7 +340,7 @@ public class GameWindow extends JFrame {
                 JOptionPane.INFORMATION_MESSAGE, null, choices, choices[0]);
         if (choice == 0) {
             game = new Game();
-            showMessage(START_MESSAGE);
+            startLog(START_MESSAGE);
             refresh();
         } else {
             // BEYOND CSC110: dispose() closes this window; it's the only window, so the app ends.
@@ -354,8 +357,24 @@ public class GameWindow extends JFrame {
         return item.getName();
     }
 
-    // Public so Main can show a different first message (e.g. after Continue).
-    public void showMessage(String message) {
-        messageLabel.setText(message);
+    // Empties the log and shows just this one message (a new game, Play again, or after Continue).
+    // Public so Main can replace the start message with the result of Continue.
+    public void startLog(String message) {
+        actionLog.clear();
+        showMessage(message);
+    }
+
+    // Adds a message to the log and redraws the message area: newest on top, marked with ">".
+    private void showMessage(String message) {
+        actionLog.addMessage(message);
+        String text = "";
+        for (String line : actionLog.getMessages()) {
+            if (text.isEmpty()) {
+                text = "> " + line;
+            } else {
+                text = text + "\n   " + line;
+            }
+        }
+        messageArea.setText(text);
     }
 }

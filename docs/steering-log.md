@@ -185,3 +185,19 @@ You'll use these in your write-up and slides. Template:
   first, then applies each line; a name that no longer matches (e.g. a renamed room) is skipped, so
   you'd start in the Storage Room.
 - **Next:** F8 message check, then /final-writeup.
+
+## 2026-12-06 — F8 check + F14 Action log
+- **Goal:** Finish the last Must (F8 feedback messages) and add the F14 action log (Should).
+- **What I asked for:** /build-feature; confirmed F8 was only the one Must left; picked F14 next
+  (the plan listed F13 first); said "go" to the ActionLog mini-plan.
+- **How I steered / corrected Claude:**
+  - Played the full manual checklist and reported all rows working, so F8 and the checklist got ticked
+    with no code changes.
+  - Chose no red error text and no saving the log (both kept the code simpler).
+  - After testing, asked for Continue to start with only the load message (it also showed the
+    "You wake up…" line), which led to the new startLog method.
+  - Ran the app myself to check the 5-message limit, the Continue message, and the ">" marker.
+  - Put off changing room/item descriptions until later.
+- **What I learned:** showMessage can be private because only GameWindow calls it; startLog must be
+  public because Main (another class) calls it (encapsulation).
+- **Next:** F13 puzzle filter, then feature freeze Mon Dec 7 (fresh-download test of run.sh).

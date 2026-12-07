@@ -64,7 +64,7 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 - [x] F5 Use item: brew, drink, unlock Office, escape
 - [x] F6 Puzzles: enter answer, check it, give the reward once
 - [x] F7 Discovered clues list
-- [ ] F8 Clear feedback message for every rejected action
+- [x] F8 Clear feedback message for every rejected action
 - [x] F9 Inventory search by name
 - [x] F10 Progress summary
 - [x] F11 Escape ending + end screen with summary
@@ -72,7 +72,7 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 - [x] F12b Shipped mid-game `data/save.txt` + README walkthrough
 ### Should (makes it good)
 - [ ] F13 Puzzle filter: show all / solved / unsolved (only puzzles discovered so far, D13)
-- [ ] F14 Action log: the last few messages stay visible, not just the newest
+- [x] F14 Action log: the last few messages stay visible, not just the newest
 ### Could (stretch)
 - [ ] F15 Countdown timer: escape before time runs out (time left is saved too)
 - [ ] F16 Small text map showing visited rooms
@@ -80,13 +80,13 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 ## Build order
 | When | Build | Done? |
 |---|---|---|
-| by Mon Nov 30 | Plan, class design, clickable HTML prototype | ☐ |
+| by Mon Nov 30 | Plan, class design, clickable HTML prototype | ☑ |
 | Mon Nov 30 | F1 model: rooms, exits, items, puzzles + tests for move/locked rules | ☑ |
 | Tue Dec 1 | F3–F6 model rules (take, use, answer, reward once) + tests | ☑ |
 | Wed Dec 2 | Swing window: F2 room view, move buttons, messages (F8). **App is playable** | ☑ |
-| Thu Dec 3 | Wire take/use/puzzle answer, F7 clues, F11 escape ending | ☐ |
+| Thu Dec 3 | Wire take/use/puzzle answer, F7 clues, F11 escape ending | ☑ |
 | Fri Dec 4 | F12 save/load + round-trip test (my biggest worry, so it gets a full day) | ☑ |
-| Sat Dec 5 | F9 search, F10 summary, start screen, sample save file | ☐ |
+| Sat Dec 5 | F9 search, F10 summary, start screen, sample save file | ☑ |
 | Sun Dec 6 | Should features (F13, F14), play through the full checklist | ☐ |
 | **Mon Dec 7** | **Feature freeze**: all Musts working. Fresh-download test of `run.sh` | ☐ |
 | Dec 7 – Dec 9 | Bug fixes, concept map, write-up, slides, demo practice | ☐ |
@@ -104,25 +104,25 @@ has to solve 3 puzzles to escape through the Back Door. Decisions are explained 
 ## Manual test checklist
 | # | Do this | Expect this | Pass? |
 |---|---|---|---|
-| 1 | Click New Game | In Storage Room: description, exits Kitchen + Office, Coffee Beans listed | ☐ |
-| 2 | Go to the Office without the Keycard | "The office door is locked…", still in Storage Room | ☐ |
-| 3 | Take Coffee Beans, go to Kitchen, use Beans | Beans gone, Cup of Coffee in inventory | ☐ |
-| 4 | Use Beans in the Café Floor (start a new game to try) | "Nothing happens.", Beans still in inventory | ☐ |
-| 5 | Drink the Coffee | Coffee gone, clue "1928" appears in the clues list | ☐ |
-| 6 | At the Register, type `1111` | "That's not right.", puzzle stays unsolved | ☐ |
-| 7 | At the Register, submit a blank answer | "Type an answer first." | ☐ |
-| 8 | At the Register, type `1928` | Solved; Receipt in inventory; "heart by egg" clue added | ☐ |
-| 9 | Try the Register again | "Already solved.", no second Receipt | ☐ |
-| 10 | Take Keycard, use it in Storage Room, go to the Office | Office unlocked; "I hate RGB" and "A=1" clues added | ☐ |
-| 11 | Use the Back Door Key before solving all puzzles (via test/sample save) | "The door won't budge yet." | ☐ |
-| 12 | Safe: `577` | Solved; Color Panel appears | ☐ |
-| 13 | Color Panel: click Red, then Yellow | Red → "Wrong. The panel buzzes."; Yellow → Back Door Key | ☐ |
-| 14 | Search the inventory for "key" | Shows Manager's Keycard + Back Door Key only | ☐ |
-| 15 | Search for "pizza" | "No items match." | ☐ |
-| 16 | Check the progress summary mid-game | Counts match what I actually found (e.g. 3/5 rooms, 2/3 puzzles) | ☐ |
+| 1 | Click New Game | In Storage Room: description, exits Kitchen + Office, Coffee Beans listed | ☑ |
+| 2 | Go to the Office without the Keycard | "The office door is locked…", still in Storage Room | ☑ |
+| 3 | Take Coffee Beans, go to Kitchen, use Beans | Beans gone, Cup of Coffee in inventory | ☑ |
+| 4 | Use Beans in the Café Floor (start a new game to try) | "Nothing happens.", Beans still in inventory | ☑ |
+| 5 | Drink the Coffee | Coffee gone, clue "1928" appears in the clues list | ☑ |
+| 6 | At the Register, type `1111` | "That's not right.", puzzle stays unsolved | ☑ |
+| 7 | At the Register, submit a blank answer | "Type an answer first." | ☑ |
+| 8 | At the Register, type `1928` | Solved; Receipt in inventory; "heart by egg" clue added | ☑ |
+| 9 | Try the Register again | "Already solved.", no second Receipt | ☑ |
+| 10 | Take Keycard, use it in Storage Room, go to the Office | Office unlocked; "I hate RGB" and "A=1" clues added | ☑ |
+| 11 | Use the Back Door Key before solving all puzzles (via test/sample save) | "The door won't budge yet." | ☑ |
+| 12 | Safe: `577` | Solved; Color Panel appears | ☑ |
+| 13 | Color Panel: click Red, then Yellow | Red → "Wrong. The panel buzzes."; Yellow → Back Door Key | ☑ |
+| 14 | Search the inventory for "key" | Shows Manager's Keycard + Back Door Key only | ☑ |
+| 15 | Search for "pizza" | "No items match." | ☑ |
+| 16 | Check the progress summary mid-game | Counts match what I actually found (e.g. 3/5 rooms, 2/3 puzzles) | ☑ |
 | 17 | Save, close the app, reopen, Continue | Same room, inventory, clues, solved puzzles, Office still unlocked, Beans not back in the Storage Room | ☑ |
 | 18 | Continue with no save file | "No saved game found. Started a new game." | ☑ |
-| 19 | Use the Back Door Key with all 3 solved | End screen: "You escaped!" + full summary (5/5, 3/3…) | ☐ |
+| 19 | Use the Back Door Key with all 3 solved | End screen: "You escaped!" + full summary (5/5, 3/3…) | ☑ |
 | 20 | Fresh download → Continue (instructor) | Starts mid-game from the shipped `data/save.txt`; can finish using the README walkthrough | ☑ |
 
 **Demo story (3–5 min):** New Game → locked Office (#2) → beans → coffee → clue (#3, #5) → wrong then right

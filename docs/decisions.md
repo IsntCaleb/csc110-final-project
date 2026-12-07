@@ -67,3 +67,8 @@ Newest at the bottom. Template:
 **Decided:** The puzzle list only shows puzzles the player has discovered: the Cash Register after visiting the Front Counter, the Safe after entering the Office, the Color Panel after solving the Safe. `Game.getPuzzles` works this out from visited rooms and solved puzzles, so nothing new is saved. Continue with no save file now says "No saved game found. Started a new game."
 **Why:** Found while clicking through the prototype: the list showed the Color Panel from the start, which spoils the puzzle chain. "No saved game found." alone didn't tell the player what happened next.
 **Other options:** Hide only the Color Panel; show undiscovered puzzles as "???".
+
+## D14: Action log is its own small class, not saved, no red
+**Decided:** A new model class `ActionLog` keeps the last 5 messages, newest first (F14). `GameWindow.showMessage` adds each message to it and shows them in a 5-line box, with the newest marked `>`. The log is not saved; Play again clears it. Error messages are not colored red.
+**Why:** "Keep only the last 5" is a rule, so it goes in a class without Swing where tests can check it. It isn't part of `Game` because some messages ("Game saved.", search results) come from the window, not the game. Saving the log and red errors add extra beyond-CSC110 code for little benefit.
+**Other options:** Keep the list inside `GameWindow` (untestable); store it in `Game` and save it; color errors red as in the prototype.

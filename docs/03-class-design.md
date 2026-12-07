@@ -56,6 +56,11 @@ classDiagram
         +save(Game game, String path)$ boolean
         +load(String path)$ Game
     }
+    class ActionLog {
+        -ArrayList~String~ messages
+        +addMessage(String message)
+        +clear()
+    }
     class GameWindow
     class Main
 
@@ -66,6 +71,7 @@ classDiagram
     SaveFile ..> Game : reads / writes
     Main ..> GameWindow : opens
     GameWindow ..> Game : calls
+    GameWindow --> ActionLog : shows
 ```
 
 ## Classes
@@ -187,11 +193,28 @@ filters `FILTER_ALL`, `FILTER_SOLVED`, `FILTER_UNSOLVED`.
 
 **CSC110 concepts shown:** `static` methods, loops over lines, `String.split`, `if/else` on a record type. Beyond CSC110 (marked in code): file reading/writing, `try/catch`.
 
+### `ActionLog` (model)
+**Responsibility:** Remembers the last 5 messages the game showed, newest first (F14, D14). Not saved.
+
+| Fields | Type | Meaning |
+|---|---|---|
+| `MAX_MESSAGES` (constant) | `int` | 5 |
+| `messages` | `ArrayList<String>` | Newest at index 0 |
+
+| Method | Purpose |
+|---|---|
+| `ActionLog()` constructor | Starts empty |
+| `addMessage(String message)` | Adds at the front; if there are now more than 5, removes the last (oldest) one |
+| `clear()` | Empties the log (Play again) |
+| `getMessages()` → `ArrayList<String>` | Getter |
+
+**CSC110 concepts shown:** `ArrayList` `add(index, value)` and `remove(index)`, `int` constant, `if` to cap the size.
+
 ### UI classes (Swing: `// BEYOND CSC110`)
 | Class | Responsibility |
 |---|---|
-| `Main` | Entry point. Pop-up asks New Game or Continue. Continue calls `SaveFile.load`; on `null` shows "No saved game found. Started a new game." and starts a new game. Then opens `GameWindow` and, after Continue, shows the load result with `GameWindow.showMessage`. |
-| `GameWindow` | Main play screen: room name and description, one button per exit, items-here list + Take, inventory list + Use + search box, puzzle area (text box + Submit, or 4 color buttons for the Color Panel), clues list, progress summary, message area, Save button. After each action it shows the returned message and refreshes everything. When `hasEscaped()` turns true, it shows a "You escaped!" end screen with `getProgressSummary()` and Play again (fresh `Game` in the same window) / Quit (closes the app) buttons. |
+| `Main` | Entry point. Pop-up asks New Game or Continue. Continue calls `SaveFile.load`; on `null` shows "No saved game found. Started a new game." and starts a new game. Then opens `GameWindow` and, after Continue, calls `GameWindow.startLog` so the log shows only the load result. |
+| `GameWindow` | Main play screen: room name and description, one button per exit, items-here list + Take, inventory list + Use + search box, puzzle area (text box + Submit, or 4 color buttons for the Color Panel), clues list, progress summary, message area showing the last 5 messages from `ActionLog` (newest on top, marked `>`), Save button. After each action it shows the returned message and refreshes everything. When `hasEscaped()` turns true, it shows a "You escaped!" end screen with `getProgressSummary()` and Play again (fresh `Game` in the same window) / Quit (closes the app) buttons. |
 
 ## Where the rules live
 | Rule | Class.method |

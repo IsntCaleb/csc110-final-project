@@ -34,7 +34,7 @@ public class Main {
 
         GameWindow window = new GameWindow(game);
         if (message != null) {
-            window.showMessage(message);
+            window.startLog(message);
         }
         window.setVisible(true);
     }
