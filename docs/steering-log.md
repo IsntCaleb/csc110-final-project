@@ -251,3 +251,20 @@ You'll use these in your write-up and slides. Template:
 - **What I learned:** In Java, "base class" means a parent class in inheritance. The `final` tag should
   wait until the slides PDF is in docs/.
 - **Next:** /demo-prep, then export the slides PDF and /checkpoint with tag `final`.
+
+## 2026-12-08 — Demo prep (demo script, slides, practice Q&A)
+- **Goal:** Get ready for the Dec 9 demo: demo script, slide content, slides PDF, practice Q&A.
+- **What I asked for:** /demo-prep, then a starter .pptx to build the deck from, then a check of my exported slides.
+- **How I steered / corrected Claude:**
+  - Picked my own three steering moments for the slides (my own map + puzzles, 10 classes → 7, the
+    layout bug) and explained each in my own words.
+  - Wrote the "Connecting it to class" slide myself (Game as a game master), and gave the real
+    answerPuzzle / puzzle.isCorrect example when Claude asked for one. Wrote "What I learned" myself.
+  - Asked for a starter .pptx, built the deck in Google Slides, and reworded the slide 1 tagline.
+  - Kept the wrapped code lines on slide 5 instead of shrinking the font: it's readable on a
+    screen and still valid Java.
+  - Chose to checkpoint tonight and do the Canvas upload and practice afterward.
+- **What I learned:** In practice Q&A (scores 4, 4, 5, 5, 3, 5), my weak spot was saying how I
+  checked a change worked. markSolved() only goes one way, so a puzzle can't be "unsolved" and give
+  its reward twice.
+- **Next:** Upload slides.pdf to Canvas, practice out loud with a timer, /explain-it Game.move, demo Wed Dec 9.
