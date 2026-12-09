@@ -234,3 +234,20 @@ You'll use these in your write-up and slides. Template:
   were never pushed. A missing class means a compile error. A missing data/save.txt means Continue
   starts a new game. A missing JUnit jar means the tests can't run.
 - **Next:** /final-writeup (concept map first), then slides and demo practice.
+
+## 2026-12-08 — Concept map + final write-up
+- **Goal:** Check for remaining features/tasks, fill in docs/concept-map.md, write the one-page docs/final-writeup.md, polish README.md.
+- **What I asked for:** Whether any features or tests were left before demo prep, then /final-writeup.
+- **How I steered / corrected Claude:**
+  - Agreed to skip the stretch features (F15 timer, F16 map) since all Musts and the test checklist pass.
+  - Wrote all five write-up sections myself, picking my own two steering moments (cutting 10 classes to 7,
+    and rejecting the impossible "no item here" message).
+  - Asked Claude to check section 3 for spelling and correctness; accepted changing "base class" to
+    "blueprint" because base class means inheritance, which my app doesn't use.
+  - Corrected a misunderstanding: clarified that "don't include this" meant only my spelling-check request,
+    and asked where my top 3 belonged (concept map, for the slides).
+  - Approved a trimmed section 3 so the write-up fits on one page.
+  - Ran the app and saved the README screenshot myself.
+- **What I learned:** In Java, "base class" means a parent class in inheritance. The `final` tag should
+  wait until the slides PDF is in docs/.
+- **Next:** /demo-prep, then export the slides PDF and /checkpoint with tag `final`.

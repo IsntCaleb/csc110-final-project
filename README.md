@@ -1,5 +1,4 @@
 # Abandoned Grounds
-<!-- /final-writeup will fill in the rest of this page. -->
 
 A point-and-click escape room in an abandoned café: explore 5 rooms, collect and use items, and solve 3 puzzles to unlock the Back Door.
 
@@ -22,7 +21,13 @@ Click **Save** at any time to save your progress. There is one save slot, so sav
 To get the original sample back, run `git checkout data/save.txt`.
 
 ## Features
--
+- 5 connected rooms, 5 items, and 3 puzzles that depend on earlier discoveries (the code on the coffee cup opens the register; the receipt's clue opens the safe)
+- Take and use items: brew coffee, unlock the Manager's Office with the keycard, escape with the Back Door Key
+- Clear messages for every rejected action (locked door, wrong or blank answer, nothing selected)
+- Solved puzzles say "Already solved." and never give their reward twice
+- Clues list, inventory search by name, and a progress summary (rooms, items, clues, puzzles)
+- Action log showing the last 5 messages
+- Save / Continue / New Game, plus a sample halfway save in `data/save.txt`
 
 ## Walkthrough (spoilers!)
 1. **Storage Room:** take the **Coffee Beans**.
